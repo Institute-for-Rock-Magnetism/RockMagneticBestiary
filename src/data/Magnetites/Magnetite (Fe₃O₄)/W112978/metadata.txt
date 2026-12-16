@@ -1,0 +1,21 @@
+Label: W112978
+Grain Size: 0.6854 µm
+Axial Ratio: 1.38 
+Origin: Synthetic
+Manufacturer: Wright Industries
+References: <a href="https://www.nature.com/articles/s41598-025-03617-0" target="_blank" rel="noopener noreferrer">Doctor et al. 2025</a>; <a href="https://academic.oup.com/gji/article/225/1/1/6032169" target="_blank" rel="noopener noreferrer">Dunlop, 2021a</a>; <a href="https://academic.oup.com/gji/article/226/2/816/6223458" target="_blank" rel="noopener noreferrer">Dunlop, 2021b</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>; <a href="https://www.sciencedirect.com/science/article/pii/0012821X9400256X" target="_blank" rel="noopener noreferrer">Hunt et al. 1995</a>; <a href="https://www.sciencedirect.com/science/article/pii/0012821X82901418" target="_blank" rel="noopener noreferrer">Özdemir & Banerjee, 1982</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2019GC008238" target="_blank" rel="noopener noreferrer">Volk & Feinberg, 2019</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249" target="_blank" rel="noopener noreferrer">Yu et al. 2002</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0012821X02011500" target="_blank" rel="noopener noreferrer">Yu et al. 2003</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2003GC000685" target="_blank" rel="noopener noreferrer">Yu et al. 2004</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2003JB002589" target="_blank" rel="noopener noreferrer">Yu & Dunlop, 2003</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2004GC000839" target="_blank" rel="noopener noreferrer">Yu & Tauxe, 2005</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0012821X06005188" target="_blank" rel="noopener noreferrer">Yu, 2006</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2009GC002804" target="_blank" rel="noopener noreferrer">Yu, 2010</a>
+
+grain_size: 0.6854 um 
+axial_ratio: 1.38 
+
+Note_Backfield: B<sub>cr</sub> = 22.2 mT
+
+Note_Hysteresis: M<sub>s</sub> = 82.2 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 9.67 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 8.13 mT
+
+Caption_W112978_TEM: TEM image by <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>.
+
+Note_Grain_size: The most recent grain size determination for this specimen is a mean diameter of 0.6854 μm and axial ratio 1.38 [<a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>].
+
+Caption_W112978_grainsize_2: Grain sizes determined using a JEM-2100 transmission electron microscope (TEM) and LEO 1450VP scanning electron microscope (SEM) at 200 kV [<a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>]. q is the axial ratio, d is the grain size, and the geometric mean value μ is marked with a black thick solid line.
+
+Caption_W112978_grainsize_1: Grain sizes determined using a Hitachi S-4500 scanning electron microscope (SEM) [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249">Yu et al. 2002</a>].

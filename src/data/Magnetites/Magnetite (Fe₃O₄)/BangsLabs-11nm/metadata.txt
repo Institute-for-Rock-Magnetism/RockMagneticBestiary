@@ -1,0 +1,12 @@
+Label: BangsLabs-11nm
+Grain Size: 0.01 µm 
+Axial Ratio: 1
+Origin: Synthetic
+Manufacturer: Bangs Labs
+References:
+
+grain_size: 0.01 um
+axial_ratio: 1
+crystal_habit: sphere
+
+Note_AC_Susceptibility: The high degree of frequency dependence is characteristic of superparamagnetic behavior.

@@ -1,0 +1,13 @@
+Label: Santa Eulalia WCD
+Grain size: up to 2000 µm
+Origin: Natural
+Locality: Santa Eulalia, Mexico
+References: <a href="https://academic.oup.com/gji/article-lookup/doi/10.1111/j.1365-246X.1993.tb01472.x">Worm et al. 1993</a>
+
+grain_size: 2000 um
+
+crystal_habit: monoclinic
+
+Note_Crystal_3D: Monoclinic.
+
+Note_AC_Susceptibility_inset: Zoomed in on Besnus transition (~34 K).

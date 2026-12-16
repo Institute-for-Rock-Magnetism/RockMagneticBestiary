@@ -1,0 +1,8 @@
+Label: YLO-6087
+Grain Size: 
+Origin: Synthetic
+Manufacturer: Pfizer
+Method: Precipitation
+References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>
+
+Note_Composition: As determined by <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>.

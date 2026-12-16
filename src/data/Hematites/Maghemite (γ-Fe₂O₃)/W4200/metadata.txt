@@ -1,0 +1,18 @@
+Label: W4200
+Grain Size: 0.025-0.05 µm
+Axial Ratio: 1
+Origin: Synthetic
+Manufacturer: Wright Industries
+References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021JB023789" target="_blank" rel="noopener noreferrer">Doctor & Feinberg, 2022</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2002GL014699" target="_blank" rel="noopener noreferrer">Liu et al. 2002</a>; <a href="https://link.springer.com/article/10.1007/BF03183751" target="_blank" rel="noopener noreferrer">Liu et al. 2005</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB093iB06p06530" target="_blank" rel="noopener noreferrer">Özdemir & Dunlop, 1988</a>
+
+grain_size: 0.025 um
+axial_ratio: 1
+crystal_habit: sphere
+
+Note_Crystal_3D: "The grains are rounded and essentially equidimensional" [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB093iB06p06530" target="_blank" rel="noopener noreferrer">Özdemir & Dunlop, 1988</a>].
+
+Note_Microscopy: The image in the original publication had the wrong scalebar and was later updated as <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB093iB10p12216" target="_blank" rel="noopener noreferrer">a published correction</a>.
+
+Caption_W4200_TEM: Corrected TEM image [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB093iB06p06530" target="_blank" rel="noopener noreferrer">Özdemir & Dunlop, 1988</a>].
+
+Caption_W4200_grainsize: Grain size determinations were made on 261 separate grains in five TEM micrographs [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB093iB06p06530" target="_blank" rel="noopener noreferrer">Özdemir & Dunlop, 1988</a>].

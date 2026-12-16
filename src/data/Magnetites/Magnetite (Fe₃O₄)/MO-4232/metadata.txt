@@ -1,0 +1,17 @@
+Label: MO-4232
+Grain Size: 0.6 µm × 0.09 µm
+Axial Ratio: 0.15 
+Origin: Synthetic
+Manufacturer: Pfizer
+Method: α-FeOOH → α-Fe<sub>2</sub>O<sub>3</sub> → Fe<sub>3</sub>O<sub>4</sub> 
+References: <a href="https://academic.oup.com/gji/article/88/3/673/606756" target="_blank" rel="noopener noreferrer">Anson & Kodama, 1987</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/JB095iB04p04511" target="_blank" rel="noopener noreferrer">Deamer & Kodama, 1990</a>; <a href="https://www.sciencedirect.com/science/article/pii/0012821X9190239E" target="_blank" rel="noopener noreferrer">Kodama & Goldstein, 1991</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>; <a href="https://linkinghub.elsevier.com/retrieve/pii/0012821X93902455" target="_blank" rel="noopener noreferrer">Moskowitz et al. 1993</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/92JB01589" target="_blank" rel="noopener noreferrer">Sun & Kodama, 1992</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0012821X04002729" target="_blank" rel="noopener noreferrer">Weiss et al. 2004</a>
+
+grain_size: 0.6 um 
+axial_ratio: 0.15
+crystal_habit: acicular
+
+Note_Crystal_3D: Acicular [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>].
+
+Note_Composition: As determined by <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>.
+
+Note_JT: Digitized from <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>, Figure 10. The external magnetic field is 5.0 kG (0.5 T).<p>MO-4232 is nearly reversible in Helium atmosphere, but alters in air.

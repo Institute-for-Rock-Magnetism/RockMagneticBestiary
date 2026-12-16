@@ -1,0 +1,794 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & RESET
+   ========================================================================== */
+:root {
+  --bg-canvas: #f7f6f2;
+  --bg-panel: #efede7;
+  --bg-surface: #ffffff;
+  --ink-primary: #141413;
+  --ink-secondary: #57534e;
+  --border-hairline: #d6d3cb;
+  --border-strong: #141413;
+  --accent: #c2410c;
+  --accent-subtle: rgba(194, 65, 12, 0.08);
+
+  --font-sans: 'IBM Plex Sans', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. TOP HEADER & SHELL LAYOUT
+   ========================================================================== */
+.top-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 1.25rem;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+}
+
+.top-bar-logo {
+  height: 28px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.top-bar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.top-nav-btn {
+  padding: 0.32rem 0.8rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.top-nav-btn:hover {
+  background: rgba(20, 20, 19, 0.06);
+  border-color: var(--border-strong);
+}
+
+.top-nav-btn.active {
+  background: var(--ink-primary);
+  color: var(--bg-surface);
+  border-color: var(--ink-primary);
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr 350px;
+  height: calc(100vh - 44px);
+  overflow: hidden;
+}
+
+.app-layout.home-mode {
+  grid-template-columns: 240px 1fr;
+}
+
+.app-layout.home-mode #measurement-tabs,
+.app-layout.home-mode .measurement-bar,
+.app-layout.home-mode .meta-panel {
+  display: none;
+}
+
+/* ==========================================================================
+   3. LEFT SIDEBAR (SPECIMEN NAVIGATION)
+   ========================================================================== */
+.sidebar {
+  border-right: 1px solid var(--border-hairline);
+  background: var(--bg-panel);
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-left: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.category-group {
+  margin-bottom: 0.4rem;
+}
+
+.category-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.65rem;
+  background: rgba(20, 20, 19, 0.06);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.category-header:hover {
+  background: rgba(20, 20, 19, 0.1);
+}
+
+.category-header .chevron {
+  font-size: 0.68rem;
+  transition: transform 0.15s ease;
+}
+
+.category-group.open > .category-header .chevron {
+  transform: rotate(90deg);
+}
+
+.category-minerals {
+  display: none;
+  padding-left: 0.65rem;
+  margin-top: 0.25rem;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.category-group.open > .category-minerals {
+  display: block;
+}
+
+.mineral-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.mineral-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink-primary);
+  transition: background 0.15s ease;
+}
+
+.mineral-header:hover {
+  background: rgba(20, 20, 19, 0.05);
+}
+
+.mineral-header .chevron {
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  transition: transform 0.2s ease;
+}
+
+.mineral-group.open .chevron {
+  transform: rotate(90deg);
+}
+
+.subtab-list {
+  display: none;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.2rem;
+  margin-left: 0.85rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.mineral-group.open .subtab-list {
+  display: flex;
+}
+
+.subtab-btn {
+  text-align: left;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--ink-secondary);
+  transition: all 0.15s ease;
+}
+
+.subtab-btn:hover {
+  background: rgba(20, 20, 19, 0.05);
+  color: var(--ink-primary);
+}
+
+.subtab-btn.active {
+  background: var(--accent-subtle);
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   4. CENTER PANEL (TABS, CHARTS & SHARED VIEW HEADERS)
+   ========================================================================== */
+.main-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+}
+
+.viewer {
+  flex: 1;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.measurement-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  background: var(--bg-surface);
+  padding: 0.45rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+}
+
+.meas-btn {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.meas-btn:hover {
+  background: var(--bg-panel);
+  color: var(--ink-primary);
+}
+
+.meas-btn.active {
+  background: var(--ink-primary);
+  color: var(--bg-surface);
+  font-weight: 600;
+}
+
+.microscopy-heading,
+.composition-heading {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+/* Plotly Chart & Trace Controls */
+#chart {
+  width: 100%;
+  max-width: 800px;
+  height: 800px;
+  margin: 1.5rem auto;
+}
+
+.app-layout.home-mode #chart {
+  max-width: 1040px;
+  height: auto;
+  margin: 0.5rem auto 2rem;
+}
+
+.trace-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  max-width: 780px;
+  margin: 1rem auto 0.25rem;
+  padding: 0.6rem 1rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+}
+
+.trace-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--ink-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.trace-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   5. HOME PAGE (HISTORY, HOW TO USE & FEEDBACK)
+   ========================================================================== */
+.home-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.75rem 2.25rem 2.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  color: var(--ink-primary);
+  line-height: 1.65;
+}
+
+.home-hero {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.home-hero h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.65rem;
+}
+
+.home-subtitle {
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.home-cta-btn {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.home-cta-btn:hover {
+  opacity: 0.88;
+}
+
+.home-section {
+  margin-bottom: 1.75rem;
+}
+
+.home-section:last-child {
+  margin-bottom: 0;
+}
+
+.home-section h2 {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.home-section p {
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+}
+
+.home-section p:last-child {
+  margin-bottom: 0;
+}
+
+.home-history-layout {
+  display: flow-root;
+}
+
+.home-history-figure {
+  float: right;
+  width: 300px;
+  max-width: 45%;
+  margin: 0.15rem 0 0.85rem 1.35rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.home-history-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-history-figure figcaption {
+  padding: 0.55rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border-hairline);
+  text-align: center;
+}
+
+.home-list {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+.home-list kbd {
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+}
+
+.home-feedback {
+  padding: 1rem 1.25rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+}
+
+.home-feedback h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 640px) {
+  .home-history-figure {
+    float: none;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 1rem;
+  }
+}
+
+/* ==========================================================================
+   6. MICROSCOPY & GRAIN SIZE GALLERY + LIGHTBOX
+   ========================================================================== */
+.gallery-wrapper {
+  padding: 0.5rem 0 2rem;
+}
+
+.gallery-title {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: center;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.gallery-grid.single-image {
+  grid-template-columns: minmax(320px, 760px);
+  justify-content: center;
+}
+
+.gallery-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  background: var(--bg-canvas);
+  cursor: zoom-in;
+}
+
+.gallery-card figcaption {
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border-hairline);
+  text-align: center;
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 20, 19, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  cursor: zoom-out;
+}
+
+.image-lightbox img {
+  max-width: 92vw;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.lightbox-caption {
+  margin-top: 0.85rem;
+  max-width: 820px;
+  text-align: center;
+  color: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   7. COMPOSITION VIEW
+   ========================================================================== */
+.composition-view {
+  padding: 0.5rem 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.composition-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .composition-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.composition-table-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.composition-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.composition-table th,
+.composition-table td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.composition-table th:first-child,
+.composition-table td:first-child {
+  text-align: left;
+}
+
+.composition-table th:last-child,
+.composition-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.composition-table thead th {
+  background: var(--bg-panel);
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.composition-table tfoot td {
+  background: var(--bg-panel);
+  border-bottom: none;
+  color: var(--ink-primary);
+}
+
+.composition-plot-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  min-height: 400px;
+  padding: 0.5rem;
+}
+
+/* ==========================================================================
+   8. RIGHT METADATA PANEL & MEASUREMENT NOTES
+   ========================================================================== */
+.meta-panel {
+  border-left: 1px solid var(--border-hairline);
+  background: var(--bg-panel);
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+}
+
+.meta-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.sample-meta {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+
+.measurement-note {
+  margin-top: 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  padding: 0.85rem 1rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.note-header {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.note-body {
+  margin: 0;
+}
+
+/* ==========================================================================
+   9. RICH HTML FORMATTING (LINKS, SUBSCRIPTS & SUPERSCRIPTS)
+   ========================================================================== */
+.note-body a,
+.gallery-card figcaption a,
+.home-section a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.note-body a:hover,
+.gallery-card figcaption a:hover,
+.home-section a:hover {
+  opacity: 0.8;
+}
+
+.lightbox-caption a {
+  color: #fdba74;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.note-body sub,
+.note-body sup,
+.gallery-card figcaption sub,
+.gallery-card figcaption sup,
+.lightbox-caption sub,
+.lightbox-caption sup,
+.home-section sub,
+.home-section sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.note-body sup,
+.gallery-card figcaption sup,
+.lightbox-caption sup,
+.home-section sup {
+  top: -0.45em;
+}
+
+.note-body sub,
+.gallery-card figcaption sub,
+.lightbox-caption sub,
+.home-section sub {
+  bottom: -0.22em;
+}

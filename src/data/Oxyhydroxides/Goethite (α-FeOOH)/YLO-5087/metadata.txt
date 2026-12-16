@@ -1,0 +1,5 @@
+Label: YLO-5087
+Grain Size: 0.9 µm 
+Origin: Synthetic
+Manufacturer: Pfizer
+References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021JB023789" target="_blank" rel="noopener noreferrer">Doctor & Feinberg, 2022</a>

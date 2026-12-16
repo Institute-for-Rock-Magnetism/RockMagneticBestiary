@@ -1,0 +1,21 @@
+Label: W112982
+Grain Size: 16.9 ± 8.3 µm 
+Axial Ratio: 1.61 ± 0.58
+Origin: Synthetic
+Manufacturer: Wright Industries
+References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2006JB004561" target="_blank" rel="noopener noreferrer">Carter-Stiglitz et al. 2006</a>; <a href="https://academic.oup.com/gji/article/225/1/1/6032169" target="_blank" rel="noopener noreferrer">Dunlop, 2021a</a>; <a href="https://academic.oup.com/gji/article/226/2/816/6223458" target="_blank" rel="noopener noreferrer">Dunlop, 2021b</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013JB010845" target="_blank" rel="noopener noreferrer">Ferk et al. 2014</a>; <a href="https://www.sciencedirect.com/science/article/pii/0012821X9400256X" target="_blank" rel="noopener noreferrer">Hunt et al. 1995</a>; <a href="https://www.sciencedirect.com/science/article/pii/S1474706503001220" target="_blank" rel="noopener noreferrer">Krása et al. 2003</a>; <a href="https://link.springer.com/article/10.1007/BF03183751" target="_blank" rel="noopener noreferrer">Liu et al. 2005</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0304885304006122" target="_blank" rel="noopener noreferrer">Liu & Yu, 2004</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2019GC008238" target="_blank" rel="noopener noreferrer">Volk & Feinberg, 2019</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249" target="_blank" rel="noopener noreferrer">Yu et al. 2002</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0012821X02011500" target="_blank" rel="noopener noreferrer">Yu et al. 2003</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2003GC000685" target="_blank" rel="noopener noreferrer">Yu et al. 2004</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2003JB002589" target="_blank" rel="noopener noreferrer">Yu & Dunlop, 2003</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2004GC000839" target="_blank" rel="noopener noreferrer">Yu & Tauxe, 2005</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0012821X06005188" target="_blank" rel="noopener noreferrer">Yu, 2006</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2009GC002804" target="_blank" rel="noopener noreferrer">Yu, 2010</a>
+ 
+grain_size: 16.9 um 
+axial_ratio: 1.61
+
+Note_Backfield: B<sub>cr</sub> = 11.2 mT
+ 
+Note_FC_ZFC_RTSIRM: The Verwey transition is visible at ~120K. <p>ZFC>FC, indicating the dominance of multidomain grains [<a href="http://earth-planets-space.springeropen.com/articles/10.1186/BF03352891" target="_blank" rel="noopener noreferrer">Smirnov et al. 2009</a>].
+
+Note_Hysteresis: M<sub>s</sub> = 92.75 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 4.19 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 2.54 mT
+
+Note_kT_single: Digitized from <a href="https://www.sciencedirect.com/science/article/pii/S0304885304006122" target="_blank" rel="noopener noreferrer">Liu & Yu, 2004</a>.
+
+Caption_W112982_SEM: SEM images by <a href="https://www.sciencedirect.com/science/article/pii/S0304885304006122" target="_blank" rel="noopener noreferrer">Liu & Yu, 2004</a> of the raw sample (a), coarse fraction of the raw sample (b), fine fraction of the raw sample (c), and coarse fraction of the reduced sample examined in their study (d). The scale bars at the lower left corner for (a)–(d) represent 500, 200, 50 and 100 μm, respectively.
+
+Caption_W0112982_grainsize: Grain sizes were determined using a Hitachi S-4500 scanning electron microscope (SEM) [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249" target="\_blank" rel="noopener noreferrer">Yu et al. 2002</a>].

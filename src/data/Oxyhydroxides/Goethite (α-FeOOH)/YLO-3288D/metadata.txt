@@ -1,0 +1,9 @@
+Label: YLO-3288D
+Grain Size: 0.5 µm 
+Origin: Synthetic
+Manufacturer: Pfizer
+References: 
+
+Note_Backfield: B<sub>cr</sub> = 28.2 mT
+
+Note_Hysteresis: M<sub>s</sub> = 0.031 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 0.002 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 6.48 mT

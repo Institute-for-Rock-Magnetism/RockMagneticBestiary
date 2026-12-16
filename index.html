@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IRM Rock Magnetic Bestiary</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="top-bar">
+      <img src="/logo.png" alt="IRM Logo" class="top-bar-logo" />
+      <span>Rock Magnetic Bestiary</span>
+      <nav class="top-bar-actions">
+        <button type="button" id="nav-home-btn" class="top-nav-btn active">Home</button>
+      </nav>
+    </header>
+
+    <div class="app-layout">
+      <!-- Left Sidebar: Mineral / Specimen Navigation -->
+      <aside class="sidebar">
+        <h2 class="sidebar-title">Minerals</h2>
+        <nav id="mineral-tabs"></nav>
+      </aside>
+
+      <!-- Center Workspace: Home View, Measurement Tabs & Plots -->
+      <main class="main-panel">
+        <div id="measurement-tabs" class="measurement-tabs"></div>
+        <div id="chart"></div>
+      </main>
+
+      <!-- Right Panel: Specimen Metadata & Measurement Notes -->
+      <aside class="meta-panel">
+        <h3 class="meta-title">Specimen Info</h3>
+        <div id="sample-meta" class="sample-meta"></div>
+        <div id="measurement-note" class="measurement-note" hidden></div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

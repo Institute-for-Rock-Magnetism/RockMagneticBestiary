@@ -1,0 +1,17 @@
+Label: R9998
+Grain Size: ~0.79 µm 
+Axial Ratio: 1
+Origin: Synthetic
+Manufacturer: Pfizer
+Method: Calcination of iron salts
+References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>
+
+grain_size: 0.79 um 
+axial_ratio: 1
+crystal_habit: sphere
+
+Note_Crystal_3D: Spherical [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>].
+
+Note_AC: This dataset appears inconsistent with hematite as no Morin transition is observed. This is due to trace amounts of magnetite/maghemite present (see FC-ZFC & RTSIRM tab), which have magnetic susceptibilities 300-500x higher than hematite. As such, even <1 wt% magnetite/maghemite can dominate AC data.
+
+Note_FC_ZFC_RTSIRM: In the RTSIRM data, the Morin transition is visible at 240-260 K. Below 140 K remanence drops steadily indicating the presence of trace amounts of magnetite present.

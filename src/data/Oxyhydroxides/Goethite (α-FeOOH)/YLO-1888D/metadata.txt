@@ -1,0 +1,16 @@
+Label: YLO-1888D
+Grain Size: 0.4 µm 
+Axial Ratio:  0.125
+Origin: Synthetic
+Manufacturer: Pfizer
+Method: Precipitation
+References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2001JB000417" target="_blank" rel="noopener noreferrer">Carter-Stiglitz et al. 2001</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021JB023789" target="_blank" rel="noopener noreferrer">Doctor & Feinberg, 2022</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>
+
+
+grain_size: 0.35 um
+axial_ratio: 0.125
+crystal_habit: acicular
+
+Note_Crystal_3D: Acicular [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>].
+
+Note_Composition: As determined by <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>.

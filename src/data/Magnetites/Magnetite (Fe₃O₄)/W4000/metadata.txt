@@ -1,0 +1,21 @@
+Label: W4000
+Grain Size: 0.0791 μm 
+Axial Ratio: 1.31 
+Origin: Synthetic
+Manufacturer: Wright Industries
+
+References: <a href="https://academic.oup.com/gji/article/225/1/1/6032169" target="_blank" rel="noopener noreferrer">Dunlop, 2021</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2014GC005265" target="_blank" rel="noopener noreferrer">Ge et al. 2014</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>; <a href="https://www.sciencedirect.com/science/article/pii/S1474706503001220" target="_blank" rel="noopener noreferrer">Krása et al. 2003</a>; <a href="https://link.springer.com/article/10.1007/BF03183751" target="_blank" rel="noopener noreferrer">Liu et al. 2005</a>; <a href="https://linkinghub.elsevier.com/retrieve/pii/0012821X93902455">Moskowitz et al. 1993</a>; <a href="https://www.sciencedirect.com/science/article/pii/0012821X82901418" target="_blank" rel="noopener noreferrer">Özdemir & Banerjee, 1982</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2019GC008238" target="_blank" rel="noopener noreferrer">Volk & Feinberg, 2019</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249">Yu et al. 2002</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0012821X02011500" target="_blank" rel="noopener noreferrer">Yu et al. 2003</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2003GC000685" target="_blank" rel="noopener noreferrer">Yu et al. 2004</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2003JB002589" target="_blank" rel="noopener noreferrer">Yu & Dunlop, 2003</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2004GC000839" target="_blank" rel="noopener noreferrer">Yu & Tauxe, 2005</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0012821X06005188" target="_blank" rel="noopener noreferrer">Yu, 2006</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2009GC002804" target="_blank" rel="noopener noreferrer">Yu, 2010</a>
+
+grain_size: 0.0791 um 
+axial_ratio: 1.31 
+
+
+Note_Crystal_3D: Euhedral [<a href="https://linkinghub.elsevier.com/retrieve/pii/0012821X93902455">Moskowitz et al. 1993</a>].
+
+Caption_W4000_TEM: TEM image by <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2014GC005265" target="_blank" rel="noopener noreferrer">Ge et al. 2014</a>.
+
+Note_Grain_size: The most recent grain size determination for this specimen is a mean diameter of 0.0791 μm and axial ratio 1.31 [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2014GC005265" target="_blank" rel="noopener noreferrer">Ge et al. 2014</a>].
+
+Caption_W4000_grainsize_2: Grain sizes determined using a JEM-2100 transmission electron microscope (TEM) and LEO 1450VP scanning electron microscope (SEM) at 200 kV [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2014GC005265" target="_blank" rel="noopener noreferrer">Ge et al. 2014</a>]. q is the axial ratio, d is the grain size, and the geometric mean value μ is marked with a black thick solid line.
+
+Caption_W4000_grainsize_1: Grain sizes determined using a Hitachi S-4500 scanning electron microscope (SEM) [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249">Yu et al. 2002</a>].

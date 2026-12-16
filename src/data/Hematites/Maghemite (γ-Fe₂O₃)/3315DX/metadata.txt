@@ -1,0 +1,17 @@
+Label: 3315DX
+Grain Size: 0.02-0.04 µm (nominal)
+Axial Ratio: 1  
+Origin: Synthetic
+Manufacturer: Skyspring Nanomaterials
+References:
+
+grain_size: 0.02 um
+axial_ratio: 1
+crystal_habit: sphere 
+
+Note_AC: This AC susceptibility profile is characteristic of pure ferrimagnetic maghemite nanoparticles (χ' ~ 3.45-5.20 x 10<sup>-4</sup> m<sup>3</sup>/kg), with no Verwey or Morin transitions present.
+
+Note_FC_ZFC_RTSIRM: RTSIRM decays smoothly by only ~5% on warming, indicating thermally stable blocked single-domain moments.
+Caption_3315DX_TEM: TEM image from <a href="https://www.ssnano.com/i/u/10035073/h/Specification/Product_-_Fe2O3_Nanopowder_-3315DX.pdf" target="_blank" rel="noopener noreferrer">Skyspring Nanomaterials</a>.
+
+Note_Crystal_3D: Spherical [<a href="https://www.ssnano.com/i/u/10035073/h/Specification/Product_-_Fe2O3_Nanopowder_-3315DX.pdf" target="_blank" rel="noopener noreferrer">Skyspring Nanomaterials</a>].

@@ -1,0 +1,19 @@
+Label: 3310DX
+Grain Size: ~0.02-0.04 µm (nominal)
+Axial Ratio: 1 
+Origin: Synthetic
+Manufacturer: Skyspring Nanomaterials
+References: 
+
+grain_size: 0.02 um
+axial_ratio: 1
+crystal_habit: sphere
+
+Note_FC_ZFC_RTSIRM: The Morin transition (typically ~250-263 K) is suppressed in nanoparticles due to surface spin effects and internal stresses [<a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2008GC002110" target="_blank" rel="noopener noreferrer">Özdemir & Dunlop, 2008</a>]. Here, the Morin transition is at around ~200-220 K. 
+
+Note_AC: Oscillations in the 177.6 Hz χ'' trace are an instrumentation artifact from 180 Hz power-line harmonic interference.
+
+Caption_3310DX_TEM: TEM image from <a href="https://o.b5z.net/i/u/10035073/f/Product_-_Fe2O3_Nanopowder_-_3310DX.pdf" target="_blank" rel="noopener noreferrer">Skyspring Nanomaterials</a>.
+
+Note_Crystal_3D: Spherical [<a href="https://o.b5z.net/i/u/10035073/f/Product_-_Fe2O3_Nanopowder_-_3310DX.pdf" target="_blank" rel="noopener noreferrer">Skyspring Nanomaterials</a>].
+

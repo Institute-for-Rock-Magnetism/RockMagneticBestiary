@@ -1,0 +1,5 @@
+Label: AA42652
+Origin: Synthetic
+Manufacturer: Alfa Aesar
+References: 
+Note_FC_ZFC_RTSIRM: The stark inflection at ~34 K is the Besnus transition, which is characteristics of monoclinic pyrrhotite.

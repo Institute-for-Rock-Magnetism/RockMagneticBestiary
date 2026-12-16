@@ -1,0 +1,10 @@
+Label: AA39951
+Grain Size: 
+Axial Ratio:  
+Origin: Synthetic
+Manufacturer: Alfa Aesar
+References: 
+
+Note_Backfield: B<sub>cr</sub> = 25.4 mT
+
+Note_Hysteresis: M<sub>s</sub> = 67.75 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 14.3 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 11.51 mT

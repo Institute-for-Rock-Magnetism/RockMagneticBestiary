@@ -1,0 +1,23 @@
+Label: W5000 
+Grain Size: 0.2989 µm 
+Axial Ratio: 1.34 
+Origin: Synthetic
+Manufacturer: Wright Industries
+References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2006GC001299" target="_blank" rel="noopener noreferrer">Carvallo & Muxworthy, 2006</a>; <a href="https://academic.oup.com/gji/article/225/1/1/6032169" target="_blank" rel="noopener noreferrer">Dunlop, 2021a</a>; <a href="https://academic.oup.com/gji/article/226/2/816/6223458" target="_blank" rel="noopener noreferrer">Dunlop, 2021b</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>; <a href="https://www.sciencedirect.com/science/article/pii/003192019090077B" target="_blank" rel="noopener noreferrer">Jackson et al. 1990</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249">Yu et al. 2002</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0012821X02011500" target="_blank" rel="noopener noreferrer">Yu et al. 2003</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2003GC000685" target="_blank" rel="noopener noreferrer">Yu et al. 2004</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2003JB002589" target="_blank" rel="noopener noreferrer">Yu & Dunlop, 2003</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0012821X06005188" target="_blank" rel="noopener noreferrer">Yu, 2006</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2009GC002804" target="_blank" rel="noopener noreferrer">Yu, 2010</a>
+
+grain_size: 0.2989 um 
+axial_ratio: 1.34 
+
+Note_Backfield: B<sub>cr</sub> = 51.1 mT
+
+Note_FC_ZFC_RTSIRM: The Verwey transition is visible at ~120K. <p>FC>ZFC, indicating the dominance of single domain grains <a href="http://earth-planets-space.springeropen.com/articles/10.1186/BF03352891">[Smirnov et al. 2009]</a>
+
+Note_Hysteresis: M<sub>s</sub> = 89.3 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 31.1 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 35.0 mT
+
+Caption_W5000_TEM: TEM image by <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>.
+
+Note_Grain_size: The most recent grain size determination for this specimen is a mean diameter of 0.2989 μm and axial ratio 1.34 [<a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>].
+
+Caption_W5000_grainsize_2: Grain sizes determined using a JEM-2100 transmission electron microscope (TEM) and LEO 1450VP scanning electron microscope (SEM) at 200 kV [<a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>]. q is the axial ratio, d is the grain size, and the geometric mean value μ is marked with a black thick solid line.
+
+Caption_W5000_grainsize_1: Grain sizes determined using a Hitachi S-4500 scanning electron microscope (SEM) [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249">Yu et al. 2002</a>].
