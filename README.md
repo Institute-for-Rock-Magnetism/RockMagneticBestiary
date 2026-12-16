@@ -61,22 +61,6 @@ npm run preview  # serve the built site locally
 Pushing to `main` builds and deploys the site to GitHub Pages automatically
 (see `.github/workflows/deploy.yml`).
 
-## Adding Data
-
-Each specimen lives in its own folder under `src/data/`:
-
-```
-src/data/<Category>/<Mineral>/<Specimen>/
-    metadata.txt                    specimen info, references, notes, image captions
-    <Prefix>-<Specimen>-<Type>.csv  one file per measurement, e.g. Mgt-W5000-Backfield.csv
-    <Specimen>_TEM.png / _SEM.jpg   microscopy images
-    <Specimen>_grainsize.png        grain-size distributions
-```
-
-The measurement type at the end of each CSV name (e.g. `AC_Susceptibility`, `FC_ZFC_RTSIRM`,
-`Hysteresis_Loop`, `Backfield`, `kT_single`) selects how it is plotted. The supported types are
-defined in `src/config.js`. New folders are picked up automatically at build time.
-
 ## License and Reuse
 
 The Rock Magnetic Bestiary is open for anyone to use, with the exceptions listed below.
