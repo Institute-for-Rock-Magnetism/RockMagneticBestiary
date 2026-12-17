@@ -9,6 +9,9 @@ References: <a href="https://academic.oup.com/gji/article/225/1/1/6032169" targe
 grain_size: 0.0791 um 
 axial_ratio: 1.31 
 
+Note_Backfield: B<sub>cr</sub> = 29.62 mT
+
+Note_Hysteresis: M<sub>s</sub> = 67.77 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 19.01 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 16.23 mT
 
 Note_Crystal_3D: Euhedral [<a href="https://linkinghub.elsevier.com/retrieve/pii/0012821X93902455">Moskowitz et al. 1993</a>].
 
