@@ -2,6 +2,7 @@
 
 import Plotly from 'plotly.js-dist-min';
 import { parseMetaField } from './catalog.js';
+import { isCompactChart } from './plot2d.js';
 
 const GRID_COLOR = '#cbd5e1';
 
@@ -108,8 +109,10 @@ export function renderCrystal3D(chartDiv, meta, context) {
 
   const layout = {
     title: {
-      text: `${activeMineral} (${activeSpecimen}) — Idealized Crystal (axial ratio = ${rawRatio}${betaTitleSuffix})`,
-      font: { size: 17 }
+      text: isCompactChart(chartDiv)
+        ? `${activeMineral} (${activeSpecimen})<br>Idealized Crystal (axial ratio = ${rawRatio}${betaTitleSuffix})`
+        : `${activeMineral} (${activeSpecimen}) — Idealized Crystal (axial ratio = ${rawRatio}${betaTitleSuffix})`,
+      font: { size: isCompactChart(chartDiv) ? 13 : 17 }
     },
     margin: { t: 60, r: 20, b: 20, l: 20 },
     paper_bgcolor: 'transparent',

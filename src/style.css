@@ -33,6 +33,9 @@ body {
    2. TOP HEADER & SHELL LAYOUT
    ========================================================================== */
 .top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   height: 44px;
   display: flex;
   align-items: center;
@@ -89,14 +92,23 @@ body {
 }
 
 .app-layout {
+  --sidebar-w: clamp(210px, 14vw, 260px);
+  --meta-w: clamp(280px, 19vw, 360px);
   display: grid;
-  grid-template-columns: 240px 1fr 350px;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--meta-w);
   height: calc(100vh - 44px);
+  height: calc(100dvh - 44px);
   overflow: hidden;
 }
 
 .app-layout.home-mode {
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+}
+
+/* Only used on phones (see section 9) */
+.menu-btn,
+.drawer-backdrop {
+  display: none;
 }
 
 .app-layout.home-mode #measurement-tabs,
@@ -262,6 +274,15 @@ body {
   align-items: center;
   padding: 1.25rem 1.5rem;
   overflow-y: auto;
+  min-width: 0;
+}
+
+#measurement-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
 }
 
 .viewer {
@@ -321,11 +342,31 @@ body {
 }
 
 /* Plotly Chart & Trace Controls */
+/*
+ * Plots fill the available width (up to a comfortable maximum) and take their
+ * height from the window, leaving room for the top bar, tabs and trace
+ * checkboxes, so a whole plot fits on screen on laptops and large monitors.
+ * plot2d.js sets data-rows to the number of stacked panels.
+ */
 #chart {
+  --chart-chrome: 200px;
   width: 100%;
-  max-width: 800px;
-  height: 800px;
-  margin: 1.5rem auto;
+  max-width: 1400px;
+  height: clamp(420px, calc(100vh - var(--chart-chrome)), 1000px);
+  height: clamp(420px, calc(100dvh - var(--chart-chrome)), 1000px);
+  margin: 0.75rem auto;
+}
+
+#chart[data-rows='2'],
+#chart[data-rows='3'],
+#chart[data-rows='4'] {
+  min-height: 560px;
+}
+
+/* Image galleries and the composition table size to their content */
+#chart[data-view='content'] {
+  height: auto;
+  max-width: 1100px;
 }
 
 .app-layout.home-mode #chart {
@@ -339,7 +380,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem 1.25rem;
-  max-width: 780px;
+  max-width: 1100px;
   margin: 1rem auto 0.25rem;
   padding: 0.6rem 1rem;
   background: var(--bg-panel);
@@ -541,13 +582,13 @@ body {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 1.25rem;
   align-items: start;
 }
 
 .gallery-grid.single-image {
-  grid-template-columns: minmax(320px, 760px);
+  grid-template-columns: minmax(min(320px, 100%), 760px);
   justify-content: center;
 }
 
@@ -791,4 +832,176 @@ body {
 .lightbox-caption sub,
 .home-section sub {
   bottom: -0.22em;
+}
+
+/* ==========================================================================
+   9. RESPONSIVE LAYOUT (LAPTOP / TABLET / PHONE)
+   ========================================================================== */
+
+/* Narrower screens: two columns, Specimen Info moves below the plot and the
+   whole page scrolls instead of each panel scrolling separately. */
+@media (max-width: 1199px) {
+  .app-layout,
+  .app-layout.home-mode {
+    --sidebar-w: 210px;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar {
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 44px;
+    align-self: start;
+    height: calc(100vh - 44px);
+    height: calc(100dvh - 44px);
+  }
+
+  .main-panel {
+    overflow: visible;
+    padding: 1rem 1.25rem;
+  }
+
+  #chart {
+    --chart-chrome: 170px;
+  }
+
+  .meta-panel {
+    grid-column: 2;
+    border-left: none;
+    border-top: 1px solid var(--border-hairline);
+    padding: 1.25rem;
+    overflow: visible;
+  }
+}
+
+/* Phones: single column, mineral list becomes a slide-out menu. */
+@media (max-width: 759px) {
+  .top-bar {
+    gap: 0.5rem;
+    padding: 0 0.6rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .top-bar-logo {
+    height: 24px;
+  }
+
+  .top-bar > span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .menu-btn {
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .top-nav-btn {
+    padding: 0.32rem 0.55rem;
+  }
+
+  .app-layout,
+  .app-layout.home-mode {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 44px;
+    left: 0;
+    bottom: 0;
+    z-index: 25;
+    width: min(85vw, 320px);
+    height: auto;
+    align-self: stretch;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 2px 0 12px rgba(20, 20, 19, 0.15);
+    visibility: hidden;
+  }
+
+  body.drawer-open .sidebar {
+    transform: none;
+    visibility: visible;
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 44px 0 0 0;
+    z-index: 20;
+    background: rgba(20, 20, 19, 0.35);
+  }
+
+  body.drawer-open .drawer-backdrop {
+    display: block;
+  }
+
+  body.drawer-open {
+    overflow: hidden;
+  }
+
+  .main-panel {
+    padding: 0.75rem 0.5rem;
+  }
+
+  /* One swipeable row of measurement tabs */
+  #measurement-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+
+  #measurement-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .meas-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .trace-controls {
+    gap: 0.4rem 0.9rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  #chart {
+    height: clamp(380px, 72svh, 560px);
+    min-height: 0;
+    margin: 0.5rem auto;
+  }
+
+  /* Stacked panels need extra height to stay readable */
+  #chart[data-rows='2'] {
+    height: 760px;
+  }
+
+  #chart[data-rows='3'] {
+    height: 1020px;
+  }
+
+  #chart[data-rows='4'] {
+    height: 1150px;
+  }
+
+  #chart[data-view='content'] {
+    height: auto;
+  }
+
+  .meta-panel {
+    border-top: 1px solid var(--border-hairline);
+    padding: 1rem 0.75rem 1.5rem;
+  }
+
+  .home-page {
+    padding: 1.25rem 1rem 1.75rem;
+  }
 }

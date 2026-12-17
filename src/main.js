@@ -5,7 +5,7 @@ import Plotly from 'plotly.js-dist-min';
 import { MEASUREMENT_CONFIGS } from './config.js';
 import { buildCatalog } from './catalog.js';
 import { parseCsvRaw } from './parsers.js';
-import { render2DChart } from './plot2d.js';
+import { isCompactChart, render2DChart } from './plot2d.js';
 import { renderCrystal3D } from './crystal3d.js';
 import { renderMicroscopyGallery } from './microscopy.js';
 import { renderCompositionView } from './composition.js';
@@ -35,7 +35,43 @@ initFromHash();
 buildSidebar(catalog, state, (mineral, specKey) => selectSpecimen(mineral, specKey));
 
 document.getElementById('nav-home-btn')?.addEventListener('click', () => {
+  closeDrawer();
   showHome();
+});
+
+// ---- Phone layout: slide-out mineral menu ---------------------------------
+const menuBtn = document.getElementById('nav-menu-btn');
+
+function setDrawerOpen(open) {
+  document.body.classList.toggle('drawer-open', open);
+  menuBtn?.setAttribute('aria-expanded', String(open));
+}
+
+function closeDrawer() {
+  setDrawerOpen(false);
+}
+
+menuBtn?.addEventListener('click', () => {
+  setDrawerOpen(!document.body.classList.contains('drawer-open'));
+});
+document.getElementById('drawer-backdrop')?.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDrawer();
+});
+
+// ---- Re-layout plots when the screen size changes -------------------------
+// Plotly resizes plots on its own; this re-renders only when a plot crosses
+// between the compact (phone) and full layouts, e.g. on rotating a phone.
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (window.innerWidth >= 760) closeDrawer();
+    const chartDiv = document.getElementById('chart');
+    if (state.view !== 'specimen' || !chartDiv || chartDiv.dataset.view !== 'plot2d') return;
+    const wasCompact = chartDiv.dataset.compact === 'true';
+    if (isCompactChart(chartDiv) !== wasCompact) renderCurrentView();
+  }, 200);
 });
 
 window.addEventListener('hashchange', () => {
@@ -136,7 +172,10 @@ function showHome(syncHash = true) {
 
   document.getElementById('trace-controls')?.remove();
   const chartDiv = document.getElementById('chart');
-  if (chartDiv) Plotly.purge(chartDiv);
+  if (chartDiv) {
+    Plotly.purge(chartDiv);
+    setChartView(chartDiv, 'home');
+  }
 
   clearActiveSpecimen();
   setSpecimenChromeVisible(false);
@@ -149,10 +188,15 @@ function showHome(syncHash = true) {
 }
 
 function selectSpecimen(mineral, specimen, preferredMeas = '', syncHash = true) {
+  const changedSpecimen =
+    state.view !== 'specimen' || state.activeMineral !== mineral || state.activeSpecimen !== specimen;
+
   state.view = 'specimen';
   state.activeMineral = mineral;
   state.activeSpecimen = specimen;
 
+  closeDrawer();
+  if (changedSpecimen) window.scrollTo({ top: 0 });
   syncSidebarSelection();
   setSpecimenChromeVisible(true);
 
@@ -200,7 +244,13 @@ function renderCurrentView() {
   document.getElementById('trace-controls')?.remove();
   Plotly.purge(chartDiv);
 
+  // Tells the CSS how to size the panel: plots fill the screen, galleries and
+  // tables grow with their content.
+  const isContentView = ['Microscopy', 'Grain_Size'].includes(activeMeasurement) || !csvEntry?.rawCsv;
+  setChartView(chartDiv, isContentView ? 'content' : 'plot');
+
   if (activeMeasurement === 'Crystal_3D') {
+    setChartView(chartDiv, 'plot');
     chartDiv.innerHTML = '';
     renderCrystal3D(chartDiv, specData?.meta || {}, state);
     return;
@@ -237,6 +287,7 @@ function renderCurrentView() {
   const data = parseCsvRaw(csvEntry.rawCsv);
 
   if (measConfig.isComposition) {
+    setChartView(chartDiv, 'content');
     chartDiv.innerHTML = '';
     renderCompositionView(chartDiv, data, state);
     return;
@@ -244,5 +295,12 @@ function renderCurrentView() {
 
   const insetData = csvEntry.insetCsv ? parseCsvRaw(csvEntry.insetCsv) : null;
   chartDiv.innerHTML = '';
+  setChartView(chartDiv, 'plot2d');
   render2DChart(chartDiv, data, measConfig, state, insetData);
+}
+
+function setChartView(chartDiv, view) {
+  chartDiv.dataset.view = view;
+  delete chartDiv.dataset.rows;
+  delete chartDiv.dataset.compact;
 }

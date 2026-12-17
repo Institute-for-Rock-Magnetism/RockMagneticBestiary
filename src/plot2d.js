@@ -12,12 +12,57 @@ import {
 
 const GRID_COLOR = '#e2e8f0';
 
+// Below this plot width, use the phone layout: tighter margins, smaller text,
+// a two-line title and the legend under the plot instead of beside it.
+const COMPACT_WIDTH = 640;
+
+export function isCompactChart(chartDiv) {
+  const width = chartDiv?.clientWidth || window.innerWidth;
+  return width < COMPACT_WIDTH;
+}
+
+function chartTitle(context, label, compact) {
+  const { activeMineral, activeSpecimen } = context;
+  return compact
+    ? `${activeMineral} (${activeSpecimen})<br>${label}`
+    : `${activeMineral} (${activeSpecimen}) — ${label}`;
+}
+
+function legendLayout(compact) {
+  return compact
+    ? { orientation: 'h', x: 0, xanchor: 'left', y: 0, yanchor: 'bottom', yref: 'container', font: { size: 11 } }
+    : { orientation: 'v', x: 1.02, xanchor: 'left', y: 1, yanchor: 'top' };
+}
+
+// On phones, drop the title below Plotly's toolbar so they don't overlap
+function titlePosition(compact) {
+  return compact
+    ? { y: 1, yref: 'container', yanchor: 'top', pad: { t: 34 } }
+    : { y: 0.98, yanchor: 'top' };
+}
+
+// On phones the legend sits under the plot. Its height depends on how the
+// entries wrap, so measure it after drawing and make room for it.
+const COMPACT_BOTTOM = 48;
+
+function fitCompactLegend(chartDiv) {
+  const legend = chartDiv.querySelector('.legend');
+  if (!legend) return;
+  const needed = COMPACT_BOTTOM + Math.ceil(legend.getBoundingClientRect().height) + 6;
+  if (Math.abs((chartDiv.layout?.margin?.b || 0) - needed) > 2) {
+    Plotly.relayout(chartDiv, { 'margin.b': needed });
+  }
+}
+
 export function render2DChart(chartDiv, data, measConfig, context, insetData = null) {
   if (!chartDiv) return;
 
   const { activeMineral, activeSpecimen, activeMeasurement } = context;
 
   document.getElementById('trace-controls')?.remove();
+
+  const compact = isCompactChart(chartDiv);
+  chartDiv.dataset.compact = String(compact);
 
   const plotConfig = {
     responsive: true,
@@ -26,7 +71,7 @@ export function render2DChart(chartDiv, data, measConfig, context, insetData = n
   };
 
   if (measConfig.dynamicFreq && insetData) {
-    renderAcWithInsetSubplots(chartDiv, data, insetData, measConfig, context, plotConfig);
+    renderAcWithInsetSubplots(chartDiv, data, insetData, measConfig, context, plotConfig, compact);
     return;
   }
 
@@ -59,33 +104,25 @@ export function render2DChart(chartDiv, data, measConfig, context, insetData = n
   const subplotCount = chartMeta?.subplotCount || baseSubplots.length;
   const subplots = Array.from({ length: subplotCount }, (_, idx) => baseSubplots[idx] || baseSubplots[0]);
   const isStacked = subplots.length > 1;
+  chartDiv.dataset.rows = String(subplots.length);
 
   if (measConfig.showCheckboxes && traces.length > 0) {
     renderTraceCheckboxes(chartDiv, traces, measConfig);
   }
 
+  const hasSubplotTitles = isStacked && chartMeta?.subplotTitles?.length;
   const layout = {
     autosize: true,
-    height: isStacked ? 680 : undefined,
+    font: compact ? { size: 11 } : undefined,
     title: {
-      text: `${activeMineral} (${activeSpecimen}) — ${measConfig.label}`,
-      font: { size: 18 },
-      y: 0.98,
-      yanchor: 'top'
+      text: chartTitle(context, measConfig.label, compact),
+      font: { size: compact ? 14 : 18 },
+      ...titlePosition(compact)
     },
-    legend: {
-      orientation: 'v',
-      x: 1.02,
-      xanchor: 'left',
-      y: 1,
-      yanchor: 'top'
-    },
-    margin: {
-      t: isStacked && chartMeta?.subplotTitles?.length ? 80 : 65,
-      r: 150,
-      b: 60,
-      l: 85
-    },
+    legend: legendLayout(compact),
+    margin: compact
+      ? { t: hasSubplotTitles ? 110 : 95, r: 12, b: COMPACT_BOTTOM, l: 62 }
+      : { t: hasSubplotTitles ? 80 : 65, r: 150, b: 60, l: 85 },
     paper_bgcolor: 'transparent',
     plot_bgcolor: 'transparent',
     hovermode: 'closest'
@@ -175,11 +212,12 @@ export function render2DChart(chartDiv, data, measConfig, context, insetData = n
   }
 
   Plotly.purge(chartDiv);
-  Plotly.react(chartDiv, traces, layout, plotConfig);
+  Plotly.react(chartDiv, traces, layout, plotConfig).then(() => {
+    if (compact) fitCompactLegend(chartDiv);
+  });
 }
 
-function renderAcWithInsetSubplots(chartDiv, mainData, insetData, measConfig, context, plotConfig) {
-  const { activeMineral, activeSpecimen } = context;
+function renderAcWithInsetSubplots(chartDiv, mainData, insetData, measConfig, context, plotConfig, compact) {
 
   const mainTraces = buildAcFrequencyTraces(mainData, {
     xInAxis: 'x',
@@ -197,46 +235,56 @@ function renderAcWithInsetSubplots(chartDiv, mainData, insetData, measConfig, co
     showLegend: false
   });
 
+  // Desktop: full sweep on the left, detail inset on the right.
+  // Phone: all four panels stacked in one column.
+  chartDiv.dataset.rows = compact ? '4' : '2';
+  const d = compact
+    ? { x: [[0, 1], [0, 1]], y: [[0.8, 1], [0.56, 0.76], [0.24, 0.44], [0, 0.2]] }
+    : { x: [[0, 0.52], [0.6, 1]], y: [[0.54, 1], [0, 0.46], [0.54, 1], [0, 0.46]] };
+
   const layout = {
     autosize: true,
+    font: compact ? { size: 11 } : undefined,
     title: {
-      text: `${activeMineral} (${activeSpecimen}) — ${measConfig.label}`,
-      font: { size: 18 },
-      y: 0.98,
-      yanchor: 'top'
+      text: chartTitle(context, measConfig.label, compact),
+      font: { size: compact ? 14 : 18 },
+      ...titlePosition(compact)
     },
-    legend: {
-      orientation: 'v',
-      x: 1.02,
-      xanchor: 'left',
-      y: 1,
-      yanchor: 'top'
-    },
-    margin: { t: 80, r: 140, b: 60, l: 85 },
+    legend: legendLayout(compact),
+    margin: compact
+      ? { t: 115, r: 12, b: COMPACT_BOTTOM, l: 62 }
+      : { t: 80, r: 140, b: 60, l: 85 },
     paper_bgcolor: 'transparent',
     plot_bgcolor: 'transparent',
     hovermode: 'closest',
 
-    xaxis: { domain: [0, 0.52], anchor: 'y', matches: 'x2', showticklabels: false, zeroline: false, gridcolor: GRID_COLOR },
-    yaxis: { domain: [0.54, 1], anchor: 'x', autorange: true, title: { text: "In-Phase χ' (m³/kg)" }, zeroline: true, gridcolor: GRID_COLOR, exponentformat: 'e' },
+    xaxis: { domain: d.x[0], anchor: 'y', matches: 'x2', showticklabels: false, zeroline: false, gridcolor: GRID_COLOR },
+    yaxis: { domain: d.y[0], anchor: 'x', autorange: true, title: { text: "In-Phase χ' (m³/kg)" }, zeroline: true, gridcolor: GRID_COLOR, exponentformat: 'e' },
 
-    xaxis2: { domain: [0, 0.52], anchor: 'y2', autorange: true, title: { text: 'Temperature (K)' }, zeroline: false, gridcolor: GRID_COLOR },
-    yaxis2: { domain: [0, 0.46], anchor: 'x2', autorange: true, title: { text: "Quadrature χ'' (m³/kg)" }, zeroline: true, gridcolor: GRID_COLOR, exponentformat: 'e' },
+    xaxis2: { domain: d.x[0], anchor: 'y2', autorange: true, title: { text: 'Temperature (K)' }, zeroline: false, gridcolor: GRID_COLOR },
+    yaxis2: { domain: d.y[1], anchor: 'x2', autorange: true, title: { text: "Quadrature χ'' (m³/kg)" }, zeroline: true, gridcolor: GRID_COLOR, exponentformat: 'e' },
 
-    xaxis3: { domain: [0.60, 1], anchor: 'y3', matches: 'x4', showticklabels: false, zeroline: false, gridcolor: GRID_COLOR },
-    yaxis3: { domain: [0.54, 1], anchor: 'x3', autorange: true, zeroline: true, gridcolor: GRID_COLOR, exponentformat: 'e' },
+    xaxis3: { domain: d.x[1], anchor: 'y3', matches: 'x4', showticklabels: false, zeroline: false, gridcolor: GRID_COLOR },
+    yaxis3: { domain: d.y[2], anchor: 'x3', autorange: true, zeroline: true, gridcolor: GRID_COLOR, exponentformat: 'e' },
 
-    xaxis4: { domain: [0.60, 1], anchor: 'y4', autorange: true, title: { text: 'Temperature (K) — Detail' }, zeroline: false, gridcolor: GRID_COLOR },
-    yaxis4: { domain: [0, 0.46], anchor: 'x4', autorange: true, title: { text: "Quadrature χ'' (m³/kg)" }, zeroline: true, gridcolor: GRID_COLOR, exponentformat: 'e' },
+    xaxis4: { domain: d.x[1], anchor: 'y4', autorange: true, title: { text: 'Temperature (K) — Detail' }, zeroline: false, gridcolor: GRID_COLOR },
+    yaxis4: { domain: d.y[3], anchor: 'x4', autorange: true, title: { text: "Quadrature χ'' (m³/kg)" }, zeroline: true, gridcolor: GRID_COLOR, exponentformat: 'e' },
 
-    annotations: [
-      { text: 'Full Sweep', x: 0.26, y: 1.05, xref: 'paper', yref: 'paper', showarrow: false, font: { size: 13, color: '#475569' } },
-      { text: 'Detail Inset', x: 0.80, y: 1.05, xref: 'paper', yref: 'paper', showarrow: false, font: { size: 13, color: '#475569' } }
-    ]
+    annotations: compact
+      ? [
+          { text: 'Full Sweep', x: 0.5, y: 1, yanchor: 'bottom', xref: 'paper', yref: 'paper', showarrow: false, font: { size: 12, color: '#475569' } },
+          { text: 'Detail Inset', x: 0.5, y: 0.45, yanchor: 'bottom', xref: 'paper', yref: 'paper', showarrow: false, font: { size: 12, color: '#475569' } }
+        ]
+      : [
+          { text: 'Full Sweep', x: 0.26, y: 1.05, xref: 'paper', yref: 'paper', showarrow: false, font: { size: 13, color: '#475569' } },
+          { text: 'Detail Inset', x: 0.80, y: 1.05, xref: 'paper', yref: 'paper', showarrow: false, font: { size: 13, color: '#475569' } }
+        ]
   };
 
   Plotly.purge(chartDiv);
-  Plotly.react(chartDiv, [...mainTraces, ...insetTraces], layout, plotConfig);
+  Plotly.react(chartDiv, [...mainTraces, ...insetTraces], layout, plotConfig).then(() => {
+    if (compact) fitCompactLegend(chartDiv);
+  });
 }
 
 function renderTraceCheckboxes(chartDiv, traces, measConfig = {}) {

@@ -158,9 +158,13 @@ export function renderMeasurementTabs(measKeys, activeMeasurement, onSelectMeasu
     btn.addEventListener('click', () => {
       document.querySelectorAll('.meas-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
+      btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
       onSelectMeasurement(key);
     });
 
     bar.appendChild(btn);
   });
+
+  // On phones the tabs are one swipeable row; bring the selected one into view
+  bar.querySelector('.meas-btn.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
