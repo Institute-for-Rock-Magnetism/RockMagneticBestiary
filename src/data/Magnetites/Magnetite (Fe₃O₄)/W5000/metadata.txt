@@ -8,11 +8,11 @@ References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/20
 grain_size: 0.2989 um 
 axial_ratio: 1.34 
 
-Note_Backfield: B<sub>cr</sub> = 51.1 mT
+Note_Backfield: B<sub>cr</sub> = 50.74 mT
 
 Note_FC_ZFC_RTSIRM: The Verwey transition is visible at ~120K. <p>FC>ZFC, indicating the dominance of single domain grains <a href="http://earth-planets-space.springeropen.com/articles/10.1186/BF03352891">[Smirnov et al. 2009]</a>
 
-Note_Hysteresis: M<sub>s</sub> = 89.3 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 31.1 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 35.0 mT
+Note_Hysteresis: M<sub>s</sub> = 89.12 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 30.50 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 34.82 mT
 
 Caption_W5000_TEM: TEM image by <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>.
 
