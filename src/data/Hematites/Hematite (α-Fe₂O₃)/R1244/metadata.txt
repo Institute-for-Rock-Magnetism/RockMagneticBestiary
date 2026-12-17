@@ -1,0 +1,11 @@
+Label: R1244
+Grain Size: ~0.15 µm (nominal)
+Axial Ratio:  
+Origin: Synthetic
+Manufacturer: Pfizer
+References: 
+
+Note_FC_ZFC_RTSIRM: 
+
+Note_AC: Not mass normalized.
+
