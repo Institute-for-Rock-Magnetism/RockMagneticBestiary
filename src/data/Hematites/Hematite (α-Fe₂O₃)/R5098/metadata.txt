@@ -1,0 +1,7 @@
+Label: R5098
+Grain Size: ~0.50 µm (nominal)
+Axial Ratio:  
+Origin: Synthetic
+Manufacturer: Pfizer
+References: 
+
