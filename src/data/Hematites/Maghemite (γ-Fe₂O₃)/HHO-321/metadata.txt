@@ -1,0 +1,14 @@
+Label: HHO-321
+Grain Size: 0.47 ± 0.15 µm
+Axial Ratio: 9.4 ± 2 µm
+Origin: Synthetic
+Manufacturer: Hercules Inc.
+References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/GL011i003p00161" target="_blank" rel="noopener noreferrer">Özdemir & Banerjee, 1984</a>
+
+grain_size: 0.047 um 
+axial_ratio: 9.4
+crystal_habit: acicular
+
+Caption_HHO321_TEM: TEM image by <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/GL011i003p00161" target="_blank" rel="noopener noreferrer">Özdemir & Banerjee, 1984</a>.
+
+Note_JT: Digitized from <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/GL011i003p00161" target="_blank" rel="noopener noreferrer">Özdemir & Banerjee, 1984</a>. Applied field of 0.8 T. 
