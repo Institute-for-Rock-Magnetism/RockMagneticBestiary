@@ -6,6 +6,6 @@ Notes:
 
 Note_7TLoop: Measured at 300 K (above Morin transition); wasp-waisted behavior indicates mixed domain states.
 
-Note_AC: Despite being almost pure hematite, this specimen only displays a slight Morin transition in AC susceptibility data. This is due to trace amounts of magnetite/maghemite present (see FC-ZFC & RTSIRM tab), which have magnetic susceptibilities 300-500x higher than hematite. As such, even <1 wt% magnetite/maghemite can dominate AC data.
+Note_AC: Despite being almost pure hematite, this specimen only displays a slight Morin transition in AC susceptibility data. This is likely due to trace amounts of magnetite/maghemite present (see FC-ZFC & RTSIRM tab), which have magnetic susceptibilities 300-500x higher than hematite. As such, even <1 wt% magnetite/maghemite can dominate AC data.
 
-Note_FC_ZFC_RTSIRM: In the RTSIRM data, the Morin transition is visible at 240-260 K. Below 140 K remanence drops steadily indicating the presence of trace amounts of magnetite present.
+Note_FC_ZFC_RTSIRM: In the RTSIRM data, the Morin transition is visible at 240-260 K. Below 140 K remanence drops steadily suggesting the presence of trace amounts of magnetite.
