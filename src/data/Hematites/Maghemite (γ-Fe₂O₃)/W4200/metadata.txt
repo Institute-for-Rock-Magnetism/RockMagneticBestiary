@@ -9,6 +9,10 @@ grain_size: 0.025 um
 axial_ratio: 1
 crystal_habit: sphere
 
+Note_Backfield: B<sub>cr</sub> = 16.02 mT
+
+Note_Hysteresis: M<sub>s</sub> = 69.88 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 14.11 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 8.57 mT
+
 Note_Crystal_3D: "The grains are rounded and essentially equidimensional" [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB093iB06p06530" target="_blank" rel="noopener noreferrer">Özdemir & Dunlop, 1988</a>].
 
 Note_Microscopy: The image in the original publication had the wrong scalebar and was later updated as <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB093iB10p12216" target="_blank" rel="noopener noreferrer">a published correction</a>.
