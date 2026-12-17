@@ -835,7 +835,188 @@ body {
 }
 
 /* ==========================================================================
-   9. RESPONSIVE LAYOUT (LAPTOP / TABLET / PHONE)
+   10. COMPARISON MODE (TWO SPECIMENS SIDE BY SIDE, 1024px AND WIDER)
+   ========================================================================== */
+.app-layout.compare-mode {
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+}
+
+.compare-view {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.compare-view[hidden] {
+  display: none;
+}
+
+.compare-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.compare-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compare-hint {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.compare-col {
+  min-width: 0;
+  container-type: inline-size;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  padding: 0.6rem 0.75rem 0.9rem;
+}
+
+.compare-col.focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.compare-col-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.compare-slot-label {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  background: var(--ink-primary);
+  color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.compare-col.focused .compare-slot-label {
+  background: var(--accent);
+}
+
+.compare-select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+}
+
+.compare-chart {
+  width: 100%;
+  height: clamp(400px, calc(100vh - 260px), 900px);
+  height: clamp(400px, calc(100dvh - 260px), 900px);
+  margin-top: 0.5rem;
+}
+
+.compare-chart[data-rows='2'],
+.compare-chart[data-rows='3'],
+.compare-chart[data-rows='4'] {
+  min-height: 560px;
+}
+
+.compare-chart[data-view='content'] {
+  height: auto;
+}
+
+.compare-info {
+  margin-top: 0.75rem;
+}
+
+.compare-info .sample-meta {
+  font-size: 0.76rem;
+}
+
+.compare-info .measurement-note {
+  font-size: 0.8rem;
+}
+
+/* Measurement only one of the two specimens has */
+.meas-btn.partial {
+  border: 1px dashed var(--border-hairline);
+  opacity: 0.75;
+}
+
+/* A / B badges on the sidebar specimens being compared */
+.subtab-btn[data-slot]::after {
+  content: attr(data-slot);
+  float: right;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.chart-empty {
+  padding: 2rem 1rem;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Composition table and chart stack inside a narrow comparison column */
+@container (max-width: 700px) {
+  .composition-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compare-narrow-msg {
+  display: none;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+
+.compare-narrow-msg p {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 1023px) {
+  .compare-btn,
+  .compare-toolbar,
+  .compare-grid,
+  .app-layout.compare-mode #measurement-tabs {
+    display: none !important;
+  }
+
+  .compare-narrow-msg {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   11. RESPONSIVE LAYOUT (LAPTOP / TABLET / PHONE)
    ========================================================================== */
 
 /* Narrower screens: two columns, Specimen Info moves below the plot and the

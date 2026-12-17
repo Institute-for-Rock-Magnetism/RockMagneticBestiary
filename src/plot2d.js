@@ -16,6 +16,12 @@ const GRID_COLOR = '#e2e8f0';
 // a two-line title and the legend under the plot instead of beside it.
 const COMPACT_WIDTH = 640;
 
+// Trace checkboxes sit just above their own chart, so two charts can each have one
+export function removeTraceControls(chartDiv) {
+  const prev = chartDiv?.previousElementSibling;
+  if (prev?.classList.contains('trace-controls')) prev.remove();
+}
+
 export function isCompactChart(chartDiv) {
   const width = chartDiv?.clientWidth || window.innerWidth;
   return width < COMPACT_WIDTH;
@@ -37,7 +43,7 @@ function legendLayout(compact) {
 // On phones, drop the title below Plotly's toolbar so they don't overlap
 function titlePosition(compact) {
   return compact
-    ? { y: 1, yref: 'container', yanchor: 'top', pad: { t: 34 } }
+    ? { y: 1, yref: 'container', yanchor: 'top', pad: { t: 40 } }
     : { y: 0.98, yanchor: 'top' };
 }
 
@@ -54,12 +60,13 @@ function fitCompactLegend(chartDiv) {
   }
 }
 
+// Returns a promise that resolves once the plot has been drawn
 export function render2DChart(chartDiv, data, measConfig, context, insetData = null) {
-  if (!chartDiv) return;
+  if (!chartDiv) return Promise.resolve();
 
   const { activeMineral, activeSpecimen, activeMeasurement } = context;
 
-  document.getElementById('trace-controls')?.remove();
+  removeTraceControls(chartDiv);
 
   const compact = isCompactChart(chartDiv);
   chartDiv.dataset.compact = String(compact);
@@ -71,8 +78,7 @@ export function render2DChart(chartDiv, data, measConfig, context, insetData = n
   };
 
   if (measConfig.dynamicFreq && insetData) {
-    renderAcWithInsetSubplots(chartDiv, data, insetData, measConfig, context, plotConfig, compact);
-    return;
+    return renderAcWithInsetSubplots(chartDiv, data, insetData, measConfig, context, plotConfig, compact);
   }
 
   let traces = [];
@@ -121,7 +127,7 @@ export function render2DChart(chartDiv, data, measConfig, context, insetData = n
     },
     legend: legendLayout(compact),
     margin: compact
-      ? { t: hasSubplotTitles ? 110 : 95, r: 12, b: COMPACT_BOTTOM, l: 62 }
+      ? { t: hasSubplotTitles ? 116 : 100, r: 12, b: COMPACT_BOTTOM, l: 62 }
       : { t: hasSubplotTitles ? 80 : 65, r: 150, b: 60, l: 85 },
     paper_bgcolor: 'transparent',
     plot_bgcolor: 'transparent',
@@ -212,7 +218,7 @@ export function render2DChart(chartDiv, data, measConfig, context, insetData = n
   }
 
   Plotly.purge(chartDiv);
-  Plotly.react(chartDiv, traces, layout, plotConfig).then(() => {
+  return Plotly.react(chartDiv, traces, layout, plotConfig).then(() => {
     if (compact) fitCompactLegend(chartDiv);
   });
 }
@@ -252,7 +258,7 @@ function renderAcWithInsetSubplots(chartDiv, mainData, insetData, measConfig, co
     },
     legend: legendLayout(compact),
     margin: compact
-      ? { t: 115, r: 12, b: COMPACT_BOTTOM, l: 62 }
+      ? { t: 120, r: 12, b: COMPACT_BOTTOM, l: 62 }
       : { t: 80, r: 140, b: 60, l: 85 },
     paper_bgcolor: 'transparent',
     plot_bgcolor: 'transparent',
@@ -282,14 +288,13 @@ function renderAcWithInsetSubplots(chartDiv, mainData, insetData, measConfig, co
   };
 
   Plotly.purge(chartDiv);
-  Plotly.react(chartDiv, [...mainTraces, ...insetTraces], layout, plotConfig).then(() => {
+  return Plotly.react(chartDiv, [...mainTraces, ...insetTraces], layout, plotConfig).then(() => {
     if (compact) fitCompactLegend(chartDiv);
   });
 }
 
 function renderTraceCheckboxes(chartDiv, traces, measConfig = {}) {
   const bar = document.createElement('div');
-  bar.id = 'trace-controls';
   bar.className = 'trace-controls';
 
   const traceConfigs = measConfig.traces || [];

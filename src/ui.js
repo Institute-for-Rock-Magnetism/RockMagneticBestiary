@@ -82,13 +82,19 @@ export function buildSidebar(catalog, state, onSelectSpecimen) {
 }
 
 export function clearActiveSpecimen() {
-  document.querySelectorAll('.subtab-btn.active').forEach((b) => b.classList.remove('active'));
+  document.querySelectorAll('.subtab-btn.active').forEach((b) => {
+    b.classList.remove('active');
+    delete b.dataset.slot;
+  });
 }
 
 export function renderMetadataBox(mineral, specimen, meta) {
   const metaBox = document.getElementById('sample-meta');
   if (!metaBox) return;
+  metaBox.innerHTML = metadataHtml(mineral, specimen, meta);
+}
 
+export function metadataHtml(mineral, specimen, meta) {
   const lines = [
     `<strong>Mineral:</strong> ${mineral}`,
     `<strong>Specimen:</strong> ${specimen}`
@@ -101,7 +107,7 @@ export function renderMetadataBox(mineral, specimen, meta) {
     }
   }
 
-  metaBox.innerHTML = lines.join('<br/>');
+  return lines.join('<br/>');
 }
 
 export function renderMeasurementNote(meta, measKey) {
@@ -116,6 +122,15 @@ export function renderMeasurementNote(meta, measKey) {
     metaBox.insertAdjacentElement('afterend', noteBox);
   }
 
+  const html = measurementNoteHtml(meta, measKey);
+  noteBox.innerHTML = html;
+  noteBox.hidden = !html;
+  noteBox.style.display = html ? 'block' : 'none';
+}
+
+// Returns '' when the specimen has no note for this measurement
+export function measurementNoteHtml(meta, measKey) {
+  if (!measKey) return '';
   const normalizedMeas = measKey.replace(/_Shifted$/i, '').toLowerCase();
   const targetKey = `note_${normalizedMeas}`;
 
@@ -124,22 +139,17 @@ export function renderMeasurementNote(meta, measKey) {
     return lower === targetKey || (lower.startsWith('note_') && lower.length > 5 && targetKey.startsWith(lower));
   });
 
-  if (matchedEntry && matchedEntry[1]) {
-    const config = MEASUREMENT_CONFIGS[measKey] || { label: measKey.replace(/_/g, ' ') };
-    noteBox.innerHTML = `
-      <div class="note-header">📝 ${config.label} Note</div>
-      <p class="note-body">${matchedEntry[1]}</p>
-    `;
-    noteBox.hidden = false;
-    noteBox.style.display = 'block';
-  } else {
-    noteBox.hidden = true;
-    noteBox.style.display = 'none';
-    noteBox.innerHTML = '';
-  }
+  if (!matchedEntry || !matchedEntry[1]) return '';
+  const config = MEASUREMENT_CONFIGS[measKey] || { label: measKey.replace(/_/g, ' ') };
+  return `
+    <div class="note-header">📝 ${config.label} Note</div>
+    <p class="note-body">${matchedEntry[1]}</p>
+  `;
 }
 
-export function renderMeasurementTabs(measKeys, activeMeasurement, onSelectMeasurement) {
+// partialKeys (comparison mode): measurements only one of the two specimens has,
+// mapped to a tooltip such as "Only available for A"
+export function renderMeasurementTabs(measKeys, activeMeasurement, onSelectMeasurement, partialKeys = new Map()) {
   const bar = document.getElementById('measurement-tabs');
   if (!bar) return;
   bar.innerHTML = '';
@@ -153,6 +163,11 @@ export function renderMeasurementTabs(measKeys, activeMeasurement, onSelectMeasu
 
     if (key === activeMeasurement) {
       btn.classList.add('active');
+    }
+
+    if (partialKeys.has(key)) {
+      btn.classList.add('partial');
+      btn.title = partialKeys.get(key);
     }
 
     btn.addEventListener('click', () => {

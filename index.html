@@ -24,6 +24,12 @@
       <img src="/logo.png" alt="IRM Logo" class="top-bar-logo" />
       <span>Rock Magnetic Bestiary</span>
       <nav class="top-bar-actions">
+        <button
+          type="button"
+          id="nav-compare-btn"
+          class="top-nav-btn compare-btn"
+          title="Compare two specimens side by side"
+        >Compare</button>
         <button type="button" id="nav-home-btn" class="top-nav-btn active">Home</button>
       </nav>
     </header>
@@ -42,6 +48,45 @@
       <main class="main-panel">
         <div id="measurement-tabs" class="measurement-tabs"></div>
         <div id="chart"></div>
+
+        <!-- Comparison Mode: two specimens side by side (wide screens only) -->
+        <div id="compare-view" class="compare-view" hidden>
+          <div class="compare-toolbar">
+            <label class="compare-link" title="Same x-axis range on both plots; zooming one zooms the other">
+              <input type="checkbox" id="compare-link-x" checked />
+              Link X
+            </label>
+            <label class="compare-link" title="Same y-axis range on both plots (useful when magnitudes are similar)">
+              <input type="checkbox" id="compare-link-y" />
+              Link Y
+            </label>
+            <span class="compare-hint">Pick specimens with the menus, or click A or B and choose from the sidebar.</span>
+            <button type="button" id="compare-swap-btn" class="top-nav-btn">Swap</button>
+            <button type="button" id="compare-exit-btn" class="top-nav-btn">Exit comparison</button>
+          </div>
+          <div class="compare-grid">
+            <section class="compare-col" data-slot="a">
+              <header class="compare-col-header">
+                <span class="compare-slot-label">A</span>
+                <select class="compare-select" aria-label="Specimen A"></select>
+              </header>
+              <div class="compare-chart" id="compare-chart-a"></div>
+              <div class="compare-info"></div>
+            </section>
+            <section class="compare-col" data-slot="b">
+              <header class="compare-col-header">
+                <span class="compare-slot-label">B</span>
+                <select class="compare-select" aria-label="Specimen B"></select>
+              </header>
+              <div class="compare-chart" id="compare-chart-b"></div>
+              <div class="compare-info"></div>
+            </section>
+          </div>
+          <div class="compare-narrow-msg">
+            <p>Comparison mode needs a wider screen (at least 1024&nbsp;px).</p>
+            <button type="button" id="compare-narrow-exit" class="top-nav-btn">Back to single view</button>
+          </div>
+        </div>
       </main>
 
       <!-- Right Panel: Specimen Metadata & Measurement Notes -->

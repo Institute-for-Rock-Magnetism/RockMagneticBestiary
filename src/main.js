@@ -2,17 +2,20 @@
 
 import './style.css';
 import Plotly from 'plotly.js-dist-min';
-import { MEASUREMENT_CONFIGS } from './config.js';
 import { buildCatalog } from './catalog.js';
-import { parseCsvRaw } from './parsers.js';
-import { isCompactChart, render2DChart } from './plot2d.js';
-import { renderCrystal3D } from './crystal3d.js';
-import { renderMicroscopyGallery } from './microscopy.js';
-import { renderCompositionView } from './composition.js';
+import { isCompactChart, removeTraceControls } from './plot2d.js';
 import { renderHomePage } from './home.js';
+import { linkChartAxes } from './compare.js';
+import {
+  availableMeasurements,
+  renderMeasurementInto,
+  setChartView
+} from './specimen-view.js';
 import {
   buildSidebar,
   clearActiveSpecimen,
+  measurementNoteHtml,
+  metadataHtml,
   renderMeasurementNote,
   renderMeasurementTabs,
   renderMetadataBox
@@ -20,19 +23,45 @@ import {
 
 const catalog = buildCatalog();
 
+// Every specimen in sidebar order, used for Comparison Mode menus and defaults
+const allSpecimens = Object.entries(catalog).flatMap(([mineral, entry]) =>
+  Object.entries(entry.specimens).map(([specimen, specData]) => ({
+    mineral,
+    specimen,
+    label: specData.meta.Label || specimen
+  }))
+);
+
 const state = {
-  view: 'home',
+  view: 'home', // 'home' | 'specimen' | 'compare'
   activeMineral: Object.keys(catalog)[0] || '',
   activeSpecimen: '',
-  activeMeasurement: ''
+  activeMeasurement: '',
+  compare: {
+    a: null, // { mineral, specimen }
+    b: null,
+    focus: 'b', // which column a sidebar click fills
+    linkX: true, // same x range on both plots (temperature, field, ...)
+    linkY: false // magnitudes often differ by orders of magnitude, so off by default
+  }
 };
+
+// Comparison Mode columns, and a counter that discards out-of-date redraws
+const SLOTS = ['a', 'b'];
+let compareRenderToken = 0;
 
 if (state.activeMineral) {
   state.activeSpecimen = Object.keys(catalog[state.activeMineral].specimens)[0] || '';
 }
 
 initFromHash();
-buildSidebar(catalog, state, (mineral, specKey) => selectSpecimen(mineral, specKey));
+buildSidebar(catalog, state, (mineral, specKey) => {
+  if (state.view === 'compare') {
+    setCompareSlot(state.compare.focus, { mineral, specimen: specKey });
+  } else {
+    selectSpecimen(mineral, specKey);
+  }
+});
 
 document.getElementById('nav-home-btn')?.addEventListener('click', () => {
   closeDrawer();
@@ -62,45 +91,47 @@ document.addEventListener('keydown', (e) => {
 // ---- Re-layout plots when the screen size changes -------------------------
 // Plotly resizes plots on its own; this re-renders only when a plot crosses
 // between the compact (phone) and full layouts, e.g. on rotating a phone.
+function crossedCompactBoundary(chartDiv) {
+  if (!chartDiv || chartDiv.dataset.view !== 'plot2d') return false;
+  return isCompactChart(chartDiv) !== (chartDiv.dataset.compact === 'true');
+}
+
 let resizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
     if (window.innerWidth >= 760) closeDrawer();
-    const chartDiv = document.getElementById('chart');
-    if (state.view !== 'specimen' || !chartDiv || chartDiv.dataset.view !== 'plot2d') return;
-    const wasCompact = chartDiv.dataset.compact === 'true';
-    if (isCompactChart(chartDiv) !== wasCompact) renderCurrentView();
+    if (state.view === 'specimen' && crossedCompactBoundary(document.getElementById('chart'))) {
+      renderCurrentView();
+    } else if (state.view === 'compare' && compareCharts().some(crossedCompactBoundary)) {
+      renderCompareCharts();
+    }
   }, 200);
 });
 
+// ---- Routing ----------------------------------------------------------------
 window.addEventListener('hashchange', () => {
-  const prevView = state.view;
-  const prevMineral = state.activeMineral;
-  const prevSpecimen = state.activeSpecimen;
-  const prevMeas = state.activeMeasurement;
-
+  const before = buildHash();
   initFromHash();
-
-  if (state.view === 'home') {
-    if (prevView !== 'home') showHome(false);
-    return;
-  }
-
-  if (
-    prevView !== 'specimen' ||
-    state.activeMineral !== prevMineral ||
-    state.activeSpecimen !== prevSpecimen ||
-    state.activeMeasurement !== prevMeas
-  ) {
-    selectSpecimen(state.activeMineral, state.activeSpecimen, state.activeMeasurement, false);
-  }
+  if (buildHash() !== before) renderFromState();
 });
 
-if (state.view === 'home' || !state.activeMineral || !state.activeSpecimen) {
+if (state.view === 'compare') {
+  showCompare(false);
+} else if (state.view === 'home' || !state.activeMineral || !state.activeSpecimen) {
   showHome(false);
 } else {
   selectSpecimen(state.activeMineral, state.activeSpecimen, state.activeMeasurement, false);
+}
+
+function renderFromState() {
+  if (state.view === 'home') showHome(false);
+  else if (state.view === 'compare') showCompare(false);
+  else selectSpecimen(state.activeMineral, state.activeSpecimen, state.activeMeasurement, false);
+}
+
+function specimenRef(mineral, specimen) {
+  return mineral && specimen && catalog[mineral]?.specimens[specimen] ? { mineral, specimen } : null;
 }
 
 function initFromHash() {
@@ -111,9 +142,22 @@ function initFromHash() {
   }
 
   const params = new URLSearchParams(rawHash);
+  const meas = params.get('meas');
+
+  if (params.get('view') === 'compare') {
+    const a = specimenRef(params.get('am'), params.get('as'));
+    const b = specimenRef(params.get('bm'), params.get('bs'));
+    if (a && b) {
+      state.view = 'compare';
+      state.compare.a = a;
+      state.compare.b = b;
+      if (meas) state.activeMeasurement = meas;
+    }
+    return;
+  }
+
   const m = params.get('mineral');
   const s = params.get('specimen');
-  const meas = params.get('meas');
 
   if (m && catalog[m]) {
     state.view = 'specimen';
@@ -125,60 +169,93 @@ function initFromHash() {
   }
 }
 
-function updateHash() {
-  const nextHash =
-    state.view === 'home'
-      ? '#home'
-      : `#mineral=${encodeURIComponent(state.activeMineral)}&specimen=${encodeURIComponent(state.activeSpecimen)}&meas=${encodeURIComponent(state.activeMeasurement)}`;
+function buildHash() {
+  const enc = encodeURIComponent;
+  if (state.view === 'home') return '#home';
+  if (state.view === 'compare') {
+    const { a, b } = state.compare;
+    return `#view=compare&am=${enc(a.mineral)}&as=${enc(a.specimen)}&bm=${enc(b.mineral)}&bs=${enc(b.specimen)}&meas=${enc(state.activeMeasurement)}`;
+  }
+  return `#mineral=${enc(state.activeMineral)}&specimen=${enc(state.activeSpecimen)}&meas=${enc(state.activeMeasurement)}`;
+}
 
+function updateHash() {
+  const nextHash = buildHash();
   if (window.location.hash !== nextHash) {
     window.location.hash = nextHash;
   }
 }
 
+// ---- Page chrome ------------------------------------------------------------
 function syncSidebarSelection() {
   clearActiveSpecimen();
-  if (state.view !== 'specimen') return;
 
-  const activeBtn = Array.from(document.querySelectorAll('.subtab-btn')).find(
-    (btn) => btn.dataset.mineral === state.activeMineral && btn.dataset.specimen === state.activeSpecimen
-  );
-  if (activeBtn) {
-    activeBtn.classList.add('active');
-    activeBtn.closest('.mineral-group')?.classList.add('open');
-    activeBtn.closest('.category-group')?.classList.add('open');
+  const mark = (ref, slot) => {
+    if (!ref) return;
+    const btn = Array.from(document.querySelectorAll('.subtab-btn')).find(
+      (b) => b.dataset.mineral === ref.mineral && b.dataset.specimen === ref.specimen
+    );
+    if (!btn) return;
+    btn.classList.add('active');
+    if (slot) btn.dataset.slot = btn.dataset.slot ? `${btn.dataset.slot}+${slot}` : slot;
+    btn.closest('.mineral-group')?.classList.add('open');
+    btn.closest('.category-group')?.classList.add('open');
+  };
+
+  if (state.view === 'specimen') {
+    mark({ mineral: state.activeMineral, specimen: state.activeSpecimen });
+  } else if (state.view === 'compare') {
+    mark(state.compare.a, 'A');
+    mark(state.compare.b, 'B');
   }
 }
 
-function setSpecimenChromeVisible(visible) {
+function setLayoutMode(mode) {
+  const layout = document.querySelector('.app-layout');
+  layout?.classList.toggle('home-mode', mode === 'home');
+  layout?.classList.toggle('compare-mode', mode === 'compare');
+
   const tabsEl = document.getElementById('measurement-tabs');
   if (tabsEl) {
-    if (!visible) tabsEl.innerHTML = '';
-    tabsEl.style.display = visible ? '' : 'none';
+    if (mode === 'home') tabsEl.innerHTML = '';
+    tabsEl.style.display = mode === 'home' ? 'none' : '';
   }
 
   const metaPanel = document.querySelector('.meta-panel');
-  if (metaPanel) {
-    metaPanel.style.display = visible ? '' : 'none';
-  }
+  if (metaPanel) metaPanel.style.display = mode === 'specimen' ? '' : 'none';
 
-  document.querySelector('.app-layout')?.classList.toggle('home-mode', !visible);
-  document.getElementById('nav-home-btn')?.classList.toggle('active', !visible);
+  const chartDiv = document.getElementById('chart');
+  if (chartDiv) chartDiv.hidden = mode === 'compare';
+
+  const compareView = document.getElementById('compare-view');
+  if (compareView) compareView.hidden = mode !== 'compare';
+  if (mode !== 'compare') compareCharts().forEach(clearChart);
+
+  document.getElementById('nav-home-btn')?.classList.toggle('active', mode === 'home');
+  document.getElementById('nav-compare-btn')?.classList.toggle('active', mode === 'compare');
 }
 
+function clearChart(chartDiv) {
+  if (!chartDiv) return;
+  removeTraceControls(chartDiv);
+  Plotly.purge(chartDiv);
+  chartDiv.innerHTML = '';
+}
+
+// ---- Home -------------------------------------------------------------------
 function showHome(syncHash = true) {
   state.view = 'home';
   if (syncHash) updateHash();
 
-  document.getElementById('trace-controls')?.remove();
   const chartDiv = document.getElementById('chart');
   if (chartDiv) {
+    removeTraceControls(chartDiv);
     Plotly.purge(chartDiv);
     setChartView(chartDiv, 'home');
   }
 
   clearActiveSpecimen();
-  setSpecimenChromeVisible(false);
+  setLayoutMode('home');
 
   renderHomePage(chartDiv, catalog, () => {
     if (state.activeMineral && state.activeSpecimen) {
@@ -187,6 +264,7 @@ function showHome(syncHash = true) {
   });
 }
 
+// ---- Single specimen --------------------------------------------------------
 function selectSpecimen(mineral, specimen, preferredMeas = '', syncHash = true) {
   const changedSpecimen =
     state.view !== 'specimen' || state.activeMineral !== mineral || state.activeSpecimen !== specimen;
@@ -197,24 +275,11 @@ function selectSpecimen(mineral, specimen, preferredMeas = '', syncHash = true) 
 
   closeDrawer();
   if (changedSpecimen) window.scrollTo({ top: 0 });
+  setLayoutMode('specimen');
   syncSidebarSelection();
-  setSpecimenChromeVisible(true);
 
   const specData = catalog[mineral].specimens[specimen];
-  const availableMeasKeys = Object.keys(specData.csvs);
-
-  const metaKeysLower = Object.keys(specData.meta).map((k) => k.toLowerCase());
-  if (metaKeysLower.includes('grain_size') || metaKeysLower.includes('axial_ratio')) {
-    availableMeasKeys.push('Crystal_3D');
-  }
-
-  if (specData.images?.length > 0) {
-    availableMeasKeys.push('Microscopy');
-  }
-
-  if (specData.grainSizeImages?.length > 0) {
-    availableMeasKeys.push('Grain_Size');
-  }
+  const availableMeasKeys = availableMeasurements(specData);
 
   if (preferredMeas && availableMeasKeys.includes(preferredMeas)) {
     state.activeMeasurement = preferredMeas;
@@ -238,69 +303,195 @@ function renderCurrentView() {
 
   const { activeMineral, activeSpecimen, activeMeasurement } = state;
   const specData = catalog[activeMineral]?.specimens[activeSpecimen];
-  const csvEntry = specData?.csvs[activeMeasurement];
-
   renderMeasurementNote(specData?.meta || {}, activeMeasurement);
-  document.getElementById('trace-controls')?.remove();
-  Plotly.purge(chartDiv);
-
-  // Tells the CSS how to size the panel: plots fill the screen, galleries and
-  // tables grow with their content.
-  const isContentView = ['Microscopy', 'Grain_Size'].includes(activeMeasurement) || !csvEntry?.rawCsv;
-  setChartView(chartDiv, isContentView ? 'content' : 'plot');
-
-  if (activeMeasurement === 'Crystal_3D') {
-    setChartView(chartDiv, 'plot');
-    chartDiv.innerHTML = '';
-    renderCrystal3D(chartDiv, specData?.meta || {}, state);
-    return;
-  }
-
-  if (activeMeasurement === 'Microscopy') {
-    renderMicroscopyGallery(chartDiv, specData?.images || [], specData?.meta || {}, state, 'Microscopy Images');
-    return;
-  }
-
-  if (activeMeasurement === 'Grain_Size') {
-    renderMicroscopyGallery(
-      chartDiv,
-      specData?.grainSizeImages || [],
-      specData?.meta || {},
-      state,
-      'Grain Size Distribution'
-    );
-    return;
-  }
-
-  if (!csvEntry || !csvEntry.rawCsv) {
-    chartDiv.innerHTML = '<p style="padding:2rem;color:#64748b;">No CSV data found for this specimen.</p>';
-    return;
-  }
-
-  const measConfig = MEASUREMENT_CONFIGS[activeMeasurement] || {
-    label: activeMeasurement.replace(/_/g, ' '),
-    skipRows: 1,
-    subplots: [{ xLabel: 'X', yLabel: 'Y' }],
-    traces: [{ name: activeMeasurement, xCol: 0, yCol: 1, color: '#2563eb', subplot: 0 }]
-  };
-
-  const data = parseCsvRaw(csvEntry.rawCsv);
-
-  if (measConfig.isComposition) {
-    setChartView(chartDiv, 'content');
-    chartDiv.innerHTML = '';
-    renderCompositionView(chartDiv, data, state);
-    return;
-  }
-
-  const insetData = csvEntry.insetCsv ? parseCsvRaw(csvEntry.insetCsv) : null;
-  chartDiv.innerHTML = '';
-  setChartView(chartDiv, 'plot2d');
-  render2DChart(chartDiv, data, measConfig, state, insetData);
+  renderMeasurementInto(chartDiv, catalog, activeMineral, activeSpecimen, activeMeasurement);
 }
 
-function setChartView(chartDiv, view) {
-  chartDiv.dataset.view = view;
-  delete chartDiv.dataset.rows;
-  delete chartDiv.dataset.compact;
+// ---- Comparison Mode ----------------------------------------------------------
+
+function compareCharts() {
+  return SLOTS.map((slot) => document.getElementById(`compare-chart-${slot}`));
 }
+
+function compareColumn(slot) {
+  return document.querySelector(`.compare-col[data-slot="${slot}"]`);
+}
+
+function sameSpecimen(x, y) {
+  return x && y && x.mineral === y.mineral && x.specimen === y.specimen;
+}
+
+// Default partner for A: the next specimen of the same mineral, else the next one listed
+function defaultPartner(ref) {
+  const idx = allSpecimens.findIndex((s) => sameSpecimen(s, ref));
+  const sameMineral = allSpecimens.filter((s) => s.mineral === ref.mineral && !sameSpecimen(s, ref));
+  const next = sameMineral[0] || allSpecimens[(idx + 1) % allSpecimens.length];
+  return next ? { mineral: next.mineral, specimen: next.specimen } : ref;
+}
+
+function enterCompare() {
+  const a =
+    state.view === 'specimen' || !state.compare.a
+      ? { mineral: state.activeMineral, specimen: state.activeSpecimen }
+      : state.compare.a;
+  const b = state.compare.b && !sameSpecimen(state.compare.b, a) ? state.compare.b : defaultPartner(a);
+
+  state.compare.a = a;
+  state.compare.b = b;
+  state.compare.focus = 'b';
+  showCompare();
+}
+
+function exitCompare() {
+  const { a } = state.compare;
+  if (a) selectSpecimen(a.mineral, a.specimen, state.activeMeasurement);
+  else showHome();
+}
+
+function setCompareSlot(slot, ref) {
+  state.compare[slot] = ref;
+  state.compare.focus = slot;
+  showCompare();
+}
+
+function populateCompareSelects() {
+  document.querySelectorAll('.compare-select').forEach((select) => {
+    if (select.options.length > 0) return;
+    let group = null;
+    allSpecimens.forEach((s, idx) => {
+      if (!group || group.label !== s.mineral) {
+        group = document.createElement('optgroup');
+        group.label = s.mineral;
+        select.appendChild(group);
+      }
+      const opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = s.label;
+      group.appendChild(opt);
+    });
+  });
+}
+
+function showCompare(syncHash = true) {
+  const { a, b } = state.compare;
+  if (!a || !b) {
+    enterCompare();
+    return;
+  }
+
+  state.view = 'compare';
+  closeDrawer();
+  setLayoutMode('compare');
+  syncSidebarSelection();
+
+  const chartDiv = document.getElementById('chart');
+  if (chartDiv) clearChart(chartDiv);
+
+  // Tabs: every measurement either specimen has. Ones only one specimen has are
+  // marked, and the other column explains that the data is missing.
+  const keysA = availableMeasurements(catalog[a.mineral].specimens[a.specimen]);
+  const keysB = availableMeasurements(catalog[b.mineral].specimens[b.specimen]);
+  const allKeys = [...keysA, ...keysB.filter((k) => !keysA.includes(k))];
+  const partial = new Map();
+  allKeys.forEach((k) => {
+    if (!keysB.includes(k)) partial.set(k, 'Only available for A');
+    else if (!keysA.includes(k)) partial.set(k, 'Only available for B');
+  });
+
+  if (!allKeys.includes(state.activeMeasurement)) {
+    state.activeMeasurement = allKeys.find((k) => !partial.has(k)) || allKeys[0] || '';
+  }
+
+  if (syncHash) updateHash();
+
+  renderMeasurementTabs(
+    allKeys,
+    state.activeMeasurement,
+    (measKey) => {
+      state.activeMeasurement = measKey;
+      updateHash();
+      renderCompareCharts();
+    },
+    partial
+  );
+
+  populateCompareSelects();
+  SLOTS.forEach((slot) => {
+    const ref = state.compare[slot];
+    const col = compareColumn(slot);
+    const select = col?.querySelector('.compare-select');
+    if (select) select.value = String(allSpecimens.findIndex((s) => sameSpecimen(s, ref)));
+    col?.classList.toggle('focused', state.compare.focus === slot);
+  });
+
+  const linkX = document.getElementById('compare-link-x');
+  const linkY = document.getElementById('compare-link-y');
+  if (linkX) linkX.checked = state.compare.linkX;
+  if (linkY) linkY.checked = state.compare.linkY;
+
+  renderCompareCharts();
+}
+
+function renderCompareCharts() {
+  const token = ++compareRenderToken;
+  const measKey = state.activeMeasurement;
+  const [divA, divB] = compareCharts();
+
+  const drawn = SLOTS.map((slot, i) => {
+    const ref = state.compare[slot];
+    const specData = catalog[ref.mineral].specimens[ref.specimen];
+    const info = compareColumn(slot)?.querySelector('.compare-info');
+    if (info) {
+      const note = measurementNoteHtml(specData.meta, measKey);
+      info.innerHTML = `
+        <div class="sample-meta">${metadataHtml(ref.mineral, ref.specimen, specData.meta)}</div>
+        ${note ? `<div class="measurement-note">${note}</div>` : ''}
+      `;
+    }
+    return renderMeasurementInto([divA, divB][i], catalog, ref.mineral, ref.specimen, measKey);
+  });
+
+  Promise.all(drawn).then(() => {
+    const { linkX, linkY } = state.compare;
+    if (token !== compareRenderToken || (!linkX && !linkY)) return;
+    if (divA.dataset.view === 'plot2d' && divB.dataset.view === 'plot2d') {
+      linkChartAxes(divA, divB, { x: linkX, y: linkY });
+    }
+  });
+}
+
+document.getElementById('nav-compare-btn')?.addEventListener('click', () => {
+  if (state.view === 'compare') exitCompare();
+  else enterCompare();
+});
+document.getElementById('compare-exit-btn')?.addEventListener('click', exitCompare);
+document.getElementById('compare-narrow-exit')?.addEventListener('click', exitCompare);
+
+document.getElementById('compare-swap-btn')?.addEventListener('click', () => {
+  const { a, b } = state.compare;
+  state.compare.a = b;
+  state.compare.b = a;
+  showCompare();
+});
+
+document.getElementById('compare-link-x')?.addEventListener('change', (e) => {
+  state.compare.linkX = e.target.checked;
+  renderCompareCharts();
+});
+document.getElementById('compare-link-y')?.addEventListener('change', (e) => {
+  state.compare.linkY = e.target.checked;
+  renderCompareCharts();
+});
+
+SLOTS.forEach((slot) => {
+  const col = compareColumn(slot);
+  col?.querySelector('.compare-select')?.addEventListener('change', (e) => {
+    const picked = allSpecimens[Number(e.target.value)];
+    if (picked) setCompareSlot(slot, { mineral: picked.mineral, specimen: picked.specimen });
+  });
+  // Clicking a column's header makes it the one the sidebar fills
+  col?.querySelector('.compare-col-header')?.addEventListener('click', () => {
+    state.compare.focus = slot;
+    SLOTS.forEach((s) => compareColumn(s)?.classList.toggle('focused', s === slot));
+  });
+});
