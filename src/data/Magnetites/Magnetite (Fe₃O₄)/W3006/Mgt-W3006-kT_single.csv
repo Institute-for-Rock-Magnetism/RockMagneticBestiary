@@ -1,4 +1,4 @@
-﻿TIME,TEMP,TSUSC
+﻿Time,Temperature (C),Bulk Susceptibility (m3/kg)
 0,23.1,1655.7
 26,24.4,1657.9
 50,30.1,1668.7
