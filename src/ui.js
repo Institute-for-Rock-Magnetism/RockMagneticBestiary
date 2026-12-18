@@ -102,7 +102,8 @@ export function metadataHtml(mineral, specimen, meta) {
 
   for (const [key, val] of Object.entries(meta)) {
     const lowerKey = key.trim().toLowerCase();
-    if (!HIDDEN_META_KEYS.has(lowerKey) && !lowerKey.startsWith('note_') && !lowerKey.startsWith('caption_')) {
+    const isPerMeasurement = ['note_', 'source_', 'caption_'].some((p) => lowerKey.startsWith(p));
+    if (!HIDDEN_META_KEYS.has(lowerKey) && !isPerMeasurement) {
       lines.push(`<strong>${key}:</strong> ${val}`);
     }
   }
@@ -110,40 +111,54 @@ export function metadataHtml(mineral, specimen, meta) {
   return lines.join('<br/>');
 }
 
+// Fills the Note and Source cards in the right-hand panel for this measurement
 export function renderMeasurementNote(meta, measKey) {
-  let noteBox = document.getElementById('measurement-note');
+  fillCard('measurement-note', measurementNoteHtml(meta, measKey));
+  fillCard('measurement-source', measurementSourceHtml(meta, measKey));
+}
 
-  if (!noteBox) {
-    const metaBox = document.getElementById('sample-meta');
-    if (!metaBox) return;
-    noteBox = document.createElement('div');
-    noteBox.id = 'measurement-note';
-    noteBox.className = 'measurement-note';
-    metaBox.insertAdjacentElement('afterend', noteBox);
-  }
+function fillCard(id, html) {
+  const box = document.getElementById(id);
+  if (!box) return;
+  box.innerHTML = html;
+  box.hidden = !html;
+  box.style.display = html ? 'block' : 'none';
+}
 
-  const html = measurementNoteHtml(meta, measKey);
-  noteBox.innerHTML = html;
-  noteBox.hidden = !html;
-  noteBox.style.display = html ? 'block' : 'none';
+// Finds a per-measurement metadata entry such as "Note_AC_Susceptibility" or
+// "Source_Hysteresis_Loop". A shorter key also matches, so "Note_AC" covers
+// every AC_Susceptibility measurement.
+function measurementEntry(meta, prefix, measKey) {
+  if (!measKey) return '';
+  const normalizedMeas = measKey.replace(/_Shifted$/i, '').toLowerCase();
+  const targetKey = `${prefix}${normalizedMeas}`;
+
+  const matchedEntry = Object.entries(meta).find(([k]) => {
+    const lower = k.trim().toLowerCase();
+    return lower === targetKey || (lower.startsWith(prefix) && lower.length > prefix.length && targetKey.startsWith(lower));
+  });
+  return matchedEntry?.[1] || '';
+}
+
+// Where and how the measurement was made: instrument, date, operator, ...
+// Returns '' when the specimen has no Source entry for this measurement
+export function measurementSourceHtml(meta, measKey) {
+  const text = measurementEntry(meta, 'source_', measKey);
+  if (!text) return '';
+  return `
+    <div class="note-header">Source</div>
+    <p class="note-body">${text}</p>
+  `;
 }
 
 // Returns '' when the specimen has no note for this measurement
 export function measurementNoteHtml(meta, measKey) {
-  if (!measKey) return '';
-  const normalizedMeas = measKey.replace(/_Shifted$/i, '').toLowerCase();
-  const targetKey = `note_${normalizedMeas}`;
-
-  const matchedEntry = Object.entries(meta).find(([k]) => {
-    const lower = k.trim().toLowerCase();
-    return lower === targetKey || (lower.startsWith('note_') && lower.length > 5 && targetKey.startsWith(lower));
-  });
-
-  if (!matchedEntry || !matchedEntry[1]) return '';
+  const text = measurementEntry(meta, 'note_', measKey);
+  if (!text) return '';
   const config = MEASUREMENT_CONFIGS[measKey] || { label: measKey.replace(/_/g, ' ') };
   return `
     <div class="note-header">📝 ${config.label} Note</div>
-    <p class="note-body">${matchedEntry[1]}</p>
+    <p class="note-body">${text}</p>
   `;
 }
 

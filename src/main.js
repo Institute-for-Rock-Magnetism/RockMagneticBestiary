@@ -15,6 +15,7 @@ import {
   buildSidebar,
   clearActiveSpecimen,
   measurementNoteHtml,
+  measurementSourceHtml,
   metadataHtml,
   renderMeasurementNote,
   renderMeasurementTabs,
@@ -443,9 +444,11 @@ function renderCompareCharts() {
     const info = compareColumn(slot)?.querySelector('.compare-info');
     if (info) {
       const note = measurementNoteHtml(specData.meta, measKey);
+      const source = measurementSourceHtml(specData.meta, measKey);
       info.innerHTML = `
         <div class="sample-meta">${metadataHtml(ref.mineral, ref.specimen, specData.meta)}</div>
         ${note ? `<div class="measurement-note">${note}</div>` : ''}
+        ${source ? `<div class="measurement-note source-note">${source}</div>` : ''}
       `;
     }
     return renderMeasurementInto([divA, divB][i], catalog, ref.mineral, ref.specimen, measKey);

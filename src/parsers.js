@@ -4,6 +4,13 @@ import Papa from 'papaparse';
 
 const LOOP_COLORS = ['#2563eb', '#dc2626', '#16a34a', '#d97706', '#7c3aed', '#0891b2'];
 
+// Hysteresis loops: fixed colors by processing stage, matched on the column name
+const HYSTERESIS_COLORS = [
+  { match: /raw/i, color: '#b4b4b4' }, // raw data: light gray
+  { match: /slope/i, color: '#2563eb' }, // slope-corrected: blue
+  { match: /offset/i, color: '#dc2626' } // offset-corrected: red
+];
+
 const THERMO_BLOCK_STYLES = {
   JsT:            { name: 'Js (in-field)',    color: '#d97706', subplot: 0 },
   FC:             { name: 'FC',               color: '#2563eb', subplot: 0 },
@@ -617,7 +624,9 @@ export function buildHysteresisTraces(data) {
       detectedYLabel = unitMatch ? `Magnetization (${unitMatch[1]})` : yHeaderWithUnits;
     }
 
-    const color = LOOP_COLORS[traces.length % LOOP_COLORS.length];
+    const color =
+      HYSTERESIS_COLORS.find((c) => c.match.test(traceName))?.color ||
+      LOOP_COLORS[traces.length % LOOP_COLORS.length];
 
     traces.push({
       x: pts.map((p) => p.x),

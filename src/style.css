@@ -782,6 +782,16 @@ body {
   margin: 0;
 }
 
+/* Source card: instrument, date, etc. Neutral color so it reads as reference
+   information rather than an interpretive note */
+.source-note {
+  border-left-color: var(--ink-secondary);
+}
+
+.source-note .note-header {
+  color: var(--ink-secondary);
+}
+
 /* ==========================================================================
    9. RICH HTML FORMATTING (LINKS, SUBSCRIPTS & SUPERSCRIPTS)
    ========================================================================== */
