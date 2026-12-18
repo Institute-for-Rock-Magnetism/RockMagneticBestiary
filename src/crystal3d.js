@@ -34,7 +34,8 @@ export function renderCrystal3D(chartDiv, meta, context) {
 
   const grainMatch = grainRaw.match(/([\d.]+)\s*([a-zA-Zµμ]*)/);
   const baseDim = grainMatch ? Math.max(1e-6, parseFloat(grainMatch[1]) || 1) : 1;
-  const unit = grainMatch?.[2] || 'units';
+  // grain_size is typed as "0.3 um" in metadata.txt; show it as µm
+  const unit = (grainMatch?.[2] || 'units').replace(/^[uμ](?=m$)/, 'µ');
 
   const parsedRatio = parseFloat(axialRaw);
   const rawRatio = Number.isFinite(parsedRatio) && parsedRatio > 0 ? parsedRatio : 1;
@@ -119,9 +120,10 @@ export function renderCrystal3D(chartDiv, meta, context) {
     showlegend: false,
     scene: {
       aspectmode: 'data',
-      xaxis: { title: `a (${unit})`, range: [-maxExtent, maxExtent], gridcolor: GRID_COLOR },
-      yaxis: { title: `b (${unit})`, range: [-maxExtent, maxExtent], gridcolor: GRID_COLOR },
-      zaxis: { title: `c (${unit})`, range: [-maxExtent, maxExtent], gridcolor: GRID_COLOR },
+      // Plotly needs { text } here; a plain string title is ignored and shows "x/y/z"
+      xaxis: { title: { text: `a (${unit})` }, range: [-maxExtent, maxExtent], gridcolor: GRID_COLOR },
+      yaxis: { title: { text: `b (${unit})` }, range: [-maxExtent, maxExtent], gridcolor: GRID_COLOR },
+      zaxis: { title: { text: `c (${unit})` }, range: [-maxExtent, maxExtent], gridcolor: GRID_COLOR },
       camera: { eye: { x: 1.45, y: 1.45, z: 0.85 } }
     }
   };

@@ -1,6 +1,7 @@
 // Handles turning raw CSV text into Plotly trace objects
 
 import Papa from 'papaparse';
+import { formatHeaderLabel } from './units.js';
 
 const LOOP_COLORS = ['#2563eb', '#dc2626', '#16a34a', '#d97706', '#7c3aed', '#0891b2'];
 
@@ -23,16 +24,14 @@ function isFiniteNum(val) {
   return typeof val === 'number' && Number.isFinite(val);
 }
 
+// Axis labels from CSV headers: readable names for raw instrument columns,
+// superscript powers, °C, etc. (see units.js)
 function formatChemicalUnits(label) {
-  return String(label || '')
-    .trim()
-    .replace(/Am2\/kg/gi, 'Am²/kg')
-    .replace(/m3\/kg/gi, 'm³/kg')
-    .replace(/emu\/g/gi, 'emu/g');
+  return formatHeaderLabel(label || '');
 }
 
 function formatTempUnits(label) {
-  return formatChemicalUnits(label).replace(/\(\s*C\s*\)/g, '(°C)');
+  return formatHeaderLabel(label || '');
 }
 
 function formatSusceptibilityHeader(rawHeader) {

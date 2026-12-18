@@ -9,6 +9,7 @@ import {
   buildJtTraces,
   buildThermomagneticTraces
 } from './parsers.js';
+import { formatUnits } from './units.js';
 
 const GRID_COLOR = '#e2e8f0';
 
@@ -152,8 +153,10 @@ export function render2DChart(chartDiv, data, measConfig, context, insetData = n
     const suffix = idx === 0 ? '' : `${idx + 1}`;
     const isBottom = idx === subplots.length - 1;
 
-    const resolvedXLabel = chartMeta?.xLabels?.[idx] || (isBottom && chartMeta?.xLabel) || sp.xLabel;
-    const resolvedYLabel = chartMeta?.yLabels?.[idx] || chartMeta?.yLabel || sp.yLabel;
+    // Every axis title goes through the unit formatter, whether it came from
+    // config.js or from a CSV header (e.g. "Am2" -> "Am²", "(C)" -> "(°C)")
+    const resolvedXLabel = formatUnits(chartMeta?.xLabels?.[idx] || (isBottom && chartMeta?.xLabel) || sp.xLabel);
+    const resolvedYLabel = formatUnits(chartMeta?.yLabels?.[idx] || chartMeta?.yLabel || sp.yLabel);
 
     const subplotTraces = traces.filter((tr) => tr.yaxis === `y${suffix}`);
     const numericYValues = subplotTraces.flatMap((tr) =>
@@ -197,7 +200,7 @@ export function render2DChart(chartDiv, data, measConfig, context, insetData = n
 
   if (chartMeta?.note) {
     annotations.push({
-      text: `<b>${chartMeta.note}</b>`,
+      text: `<b>${formatUnits(chartMeta.note)}</b>`,
       x: 0.98,
       y: 0.98,
       xref: 'paper',
