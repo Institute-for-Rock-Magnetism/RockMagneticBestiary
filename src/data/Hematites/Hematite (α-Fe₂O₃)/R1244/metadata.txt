@@ -5,7 +5,18 @@ Origin: Synthetic
 Manufacturer: Pfizer
 References: 
 
-Note_FC_ZFC_RTSIRM: 
+Note_7T: Raw, uncorrected data shown.
+
+Source_7T: <b>Instrument:</b> MPMS3 <p><b>Date:</b> October 2024 <p><b>Measured by:</b> Maxwell Brown
 
 Note_AC: Not mass normalized.
 
+Source_AC: <b>Instrument:</b> MPMS3 <p><b>Date:</b> October 2024 <p><b>Measured by:</b> Maxwell Brown
+
+Note_FC_ZFC_RTSIRM: The Morin transition is visible in both datasets at ~250-260 K.
+
+Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS3 <p><b>Date:</b> October 2024 <p><b>Measured by:</b> Maxwell Brown
+
+Note_JsT: The Morin transition is visible at ~250 K.
+
+Source_JsT: <b>Instrument:</b> MPMS3 <p><b>Date:</b> October 2024 <p><b>Measured by:</b> Maxwell Brown

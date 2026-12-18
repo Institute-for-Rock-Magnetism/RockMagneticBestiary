@@ -2,8 +2,15 @@ Label: R4448
 Grain Size: ~2.5 µm 
 Origin: Synthetic
 Manufacturer: Pfizer
-Notes: 
+
+Source_7T: <b>Instrument:</b> MPMS3 <p><b>Date:</b> November 2024 <p><b>Measured by:</b> Maxwell Brown
 
 Note_AC: This dataset appears inconsistent with hematite as no Morin transition is observed. This is likely due to trace amounts of magnetite/maghemite present (see FC-ZFC & RTSIRM tab), which have magnetic susceptibilities 300-500x higher than hematite. As such, even <1 wt% magnetite/maghemite can dominate AC data.
 
+Source_AC: <b>Instrument:</b> MPMS3 <p><b>Date:</b> November 2024 <p><b>Measured by:</b> Maxwell Brown
+
 Note_FC_ZFC_RTSIRM: In the RTSIRM data, the Morin transition is visible at 240-260 K. Below 140 K remanence drops steadily suggesting the presence of trace amounts of magnetite.
+
+Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS3 <p><b>Date:</b> November 2024 <p><b>Measured by:</b> Maxwell Brown
+
+Source_JsT: <b>Instrument:</b> MPMS3 <p><b>Date:</b> November 2024 <p><b>Measured by:</b> Maxwell Brown

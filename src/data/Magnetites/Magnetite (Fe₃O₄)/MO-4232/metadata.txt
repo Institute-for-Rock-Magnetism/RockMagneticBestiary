@@ -10,8 +10,10 @@ grain_size: 0.6 um
 axial_ratio: 0.15
 crystal_habit: acicular
 
+Source_Composition: As determined by <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>.
+
+Note_JT: MO-4232 is nearly reversible in Helium atmosphere, but alters in air.
+
+Source_JT:Digitized from <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>, Figure 10. The external magnetic field is 5.0 kG (0.5 T).
+
 Note_Crystal_3D: Acicular [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>].
-
-Note_Composition: As determined by <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>.
-
-Note_JT: Digitized from <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>, Figure 10. The external magnetic field is 5.0 kG (0.5 T).<p>MO-4232 is nearly reversible in Helium atmosphere, but alters in air.

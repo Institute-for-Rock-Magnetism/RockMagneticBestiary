@@ -11,7 +11,14 @@ crystal_habit: sphere
 
 Note_AC: This AC susceptibility profile is characteristic of pure ferrimagnetic maghemite nanoparticles (χ' ~ 3.45-5.20 x 10<sup>-4</sup> m<sup>3</sup>/kg), with no Verwey or Morin transitions present.
 
+Source_AC: <b>Instrument:</b> MPMS-XL  <p><b>Date:</b> August 2015 <p><b>Measured by:</b> Peat Solheid
+
 Note_FC_ZFC_RTSIRM: RTSIRM decays smoothly by only ~5% on warming, indicating thermally stable blocked single-domain moments.
-Caption_3315DX_TEM: TEM image from <a href="https://www.ssnano.com/i/u/10035073/h/Specification/Product_-_Fe2O3_Nanopowder_-3315DX.pdf" target="_blank" rel="noopener noreferrer">Skyspring Nanomaterials</a>.
+
+Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS-XL  <p><b>Date:</b> August 2015 <p><b>Measured by:</b> Peat Solheid
+
+Source_JsT: <b>Instrument:</b> MPMS-XL  <p><b>Date:</b> August 2015 <p><b>Measured by:</b> Peat Solheid
 
 Note_Crystal_3D: Spherical [<a href="https://www.ssnano.com/i/u/10035073/h/Specification/Product_-_Fe2O3_Nanopowder_-3315DX.pdf" target="_blank" rel="noopener noreferrer">Skyspring Nanomaterials</a>].
+
+Caption_3315DX_TEM: TEM image from <a href="https://www.ssnano.com/i/u/10035073/h/Specification/Product_-_Fe2O3_Nanopowder_-3315DX.pdf" target="_blank" rel="noopener noreferrer">Skyspring Nanomaterials</a>.

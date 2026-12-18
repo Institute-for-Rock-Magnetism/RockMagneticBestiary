@@ -5,3 +5,7 @@ Origin: Synthetic
 Manufacturer: Pfizer
 References: 
 
+Note_Hysteresis: M<sub>s</sub> = 3.80 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 0.61 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 12.56 mT
+
+Source_Hysteresis: <b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> June 2010 <p><b>Measured by:</b> Mike Stillwagon
+

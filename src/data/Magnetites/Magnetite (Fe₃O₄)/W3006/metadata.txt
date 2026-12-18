@@ -8,14 +8,28 @@ References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/200
 grain_size: 1.06 um 
 axial_ratio: 1.62 ± 0.54
  
+Source_AC: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> November 2001 <p><b>Measured by:</b> Peat Solheid</b>
+
 Note_Backfield: B<sub>cr</sub> = 39.2 mT
+
+Source_Backfield:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> May 2007 <p><b>Measured by:</b> Peat Solheid</b>
 
 Note_FC_ZFC_RTSIRM: The Verwey transition is visible at ~120K. <p>ZFC>FC, indicating the dominance of multidomain grains <a href="http://earth-planets-space.springeropen.com/articles/10.1186/BF03352891" target="_blank" rel="noopener noreferrer">[Smirnov et al. 2009]</a>
 
+Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> October 2001 <p><b>Measured by:</b> Peat Solheid</b>
+
 Note_Hysteresis: M<sub>s</sub> = 94.85 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 25.3 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 23.95 mT
+
+Source_Hysteresis:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> May 2007 <p><b>Measured by:</b> Peat Solheid</b>
+
+Source_kT_multi:<b>Instrument:</b> Geofyzika Brno Kappabridge KLY-2 <p><b>Date:</b> August 2015 <p><b>Measured by:</b> 
+
+Note_kT_single: Measured in argon atmosphere.
+
+Source_kT_single:<b>Instrument:</b> AGICO MFK1-FA <p><b>Date:</b> August 2015 <p><b>Measured by: Mike Jackson</b> 
 
 Caption_W3006_SEM: SEM image by <a href="https://academic.oup.com/gji/article/149/3/796/594026" target="_blank" rel="noopener noreferrer">Kosterov, 2002</a>.
 
-Caption_W3006_grainsize: Grain sizes were determined using a Hitachi S-4500 scanning electron microscope (SEM) [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249" target="_blank" rel="noopener noreferrer">Yu et al. 2002</a>].
-
 Note_Crystal_3D: Euhedral [<a href="https://linkinghub.elsevier.com/retrieve/pii/0012821X93902455" target="_blank" rel="noopener noreferrer">Moskowitz et al. 1993</a>].
+
+Caption_W3006_grainsize: Grain sizes were determined using a Hitachi S-4500 scanning electron microscope (SEM) [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2001JB001249" target="_blank" rel="noopener noreferrer">Yu et al. 2002</a>].

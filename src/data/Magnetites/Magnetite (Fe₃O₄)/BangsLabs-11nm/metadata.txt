@@ -10,3 +10,15 @@ axial_ratio: 1
 crystal_habit: sphere
 
 Note_AC_Susceptibility: The high degree of frequency dependence is characteristic of superparamagnetic behavior.
+
+Source_AC:<b>Instrument:</b> MPMS-5S (Old Blue) <p><b>Date:</b> April 2016 <p><b>Measured by:</b> Mike Jackson
+
+Note_FC_ZFC_RTSIRM: At room temperature, thermal energy causes the magnetic moments of these ultra-small particles to flip randomly and rapidly, averaging out to nearly zero net magnetization (i.e., behaving superparamagnetically). As the temperature drops, this thermal agitation subsides leading to a rise in magnetization.
+
+Source_FC_ZFC_RTSIRM:<b>Instrument:</b> MPMS-5S (Old Blue) <p><b>Date:</b> April 2016 <p><b>Measured by:</b> Mike Jackson
+
+Note_Hysteresis: M<sub>s</sub> = 95.27 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = n/a <p> B<sub>c</sub> = n/a
+
+Source_Hysteresis:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> April 2016<p><b>Measured by:</b> Mike Jackson
+
+Note_Crystal_3D: Spheres, according to manufacturer. 

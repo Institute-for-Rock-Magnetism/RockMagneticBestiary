@@ -9,9 +9,17 @@ grain_size: 0.025 um
 axial_ratio: 1
 crystal_habit: sphere
 
+Source_AC:<b>Instrument:</b> MPMS-XL (Big Red)<p><b>Date:</b> May 2007 <p><b>Measured by:</b> Peat Solheid
+
 Note_Backfield: B<sub>cr</sub> = 16.02 mT
 
-Note_Hysteresis: M<sub>s</sub> = 69.88 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 14.11 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 8.57 mT
+Source_Backfield: <b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> May 2007 <p><b>Measured by:</b> Peat Solheid
+
+Source_FC_ZFC_RTSIRM:<b>Instrument:</b> MPMS-XL (Big Red)<p><b>Date:</b> May 2007 <p><b>Measured by:</b> Peat Solheid
+
+Note_Hysteresis: M<sub>s</sub> = 73.17 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 13.8 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 8.55 mT
+
+Source_Hysteresis:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> May 2007 <p><b>Measured by:</b> Peat Solheid
 
 Note_Crystal_3D: "The grains are rounded and essentially equidimensional" [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB093iB06p06530" target="_blank" rel="noopener noreferrer">Özdemir & Dunlop, 1988</a>].
 

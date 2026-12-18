@@ -5,6 +5,14 @@ Origin: Synthetic
 Manufacturer: Alfa Aesar
 References: 
 
+Source_AC: <b>Instrument:</b> MPMS-XL <p><b>Date:</b> August 2015 <p><b>Measured by:</b> Peat Solheid
+
 Note_Backfield: B<sub>cr</sub> = 25.4 mT
 
-Note_Hysteresis: M<sub>s</sub> = 67.75 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 14.3 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 11.51 mT
+Source_Backfield:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> May 2011<p><b>Measured by:</b> Peat Solheid
+
+Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS-XL  <p><b>Date:</b> August 2015 <p><b>Measured by:</b> Peat Solheid
+
+Note_Hysteresis: Background subtracted. <p>M<sub>s</sub> = 67.75 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 14.3 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 11.51 mT
+
+Source_Hysteresis:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> May 2011 <p><b>Measured by:</b> Peat Solheid
