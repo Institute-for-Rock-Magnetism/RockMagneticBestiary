@@ -78,20 +78,6 @@ Any dataset, image, or figure that the viewer credits to an outside source belon
 authors or publishers and is **not** covered by the licenses above. These items are marked in the
 specimen's notes or image captions, for example "Digitized from …", "TEM image from …",
 "SEM image by …", or a bracketed citation such as "[Yu et al. 2002]". Please cite and seek
-permission from the original source before reusing them. At present this includes:
-
-| Specimen | Material | Source |
-|---|---|---|
-| 3310DX, 3315DX | TEM images | Skyspring Nanomaterials |
-| MO-4232 | J-T curve (digitized) and composition | Morris et al. 1985 |
-| W041183 | Hysteresis loop (digitized) | Liu et al. 2008 |
-| W041183, W112978, W112982, W3006, W4000, W5000 | SEM grain-size distributions | Yu et al. 2002 |
-| W112978, W5000 | TEM images and grain-size distributions | Ge et al. 2025 |
-| W4000 | TEM image and grain-size distribution | Ge et al. 2014 |
-| W112982 | SEM images | Liu & Yu 2004 |
-| W112982 | kT curve (digitized) | Liu & Yu 2004 |
-| W3006 | SEM image | Kosterov 2002 |
-| W4200 | TEM image and grain-size distribution | Özdemir & Dunlop 1988 |
-| Home page | Unicorn illustration | *Aberdeen Bestiary*, University of Aberdeen |
+permission from the original source before reusing them.
 
 Full references for each specimen are listed in the viewer's Specimen Info panel.
