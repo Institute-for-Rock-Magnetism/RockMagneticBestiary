@@ -3,3 +3,8 @@ Grain Size:
 Origin: Synthetic
 Manufacturer: Alfa Aesar
 References: 
+
+Source_AC: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> December 2001<p><b>Measured by:</b> Peat Solheid
+
+Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> December 2001 <p><b>Measured by:</b> Peat Solheid
+

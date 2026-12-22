@@ -9,13 +9,17 @@ References: <a href="https://academic.oup.com/gji/article/225/1/1/6032169" targe
 grain_size: 0.0791 um 
 axial_ratio: 1.31 
 
-Source_AC: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> October 2001 <p><b>Measured by:</b> Peat Solheid</b>
+Source_AC: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> October 2001 <p><b>Measured by:</b> Peat Solheid
 
-Note_Backfield: B<sub>cr</sub> = 29.62 mT
+Note_Backfield: B<sub>cr</sub> = 29.6 mT
 
-Note_Hysteresis: M<sub>s</sub> = 67.77 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 19.01 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 16.23 mT
+Source_Backfield:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> June 2006 <p><b>Measured by:</b> Jessica Till
 
-Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> October 2001 <p><b>Measured by:</b> Peat Solheid</b>
+Note_Hysteresis: M<sub>s</sub> = 72.8 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 16.7 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 13.4 mT
+
+Source_Hysteresis:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> June 2010 <p><b>Measured by:</b> Mike Stillwagon
+
+Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> October 2001 <p><b>Measured by:</b> Peat Solheid
 
 Note_Crystal_3D: Euhedral [<a href="https://linkinghub.elsevier.com/retrieve/pii/0012821X93902455">Moskowitz et al. 1993</a>].
 

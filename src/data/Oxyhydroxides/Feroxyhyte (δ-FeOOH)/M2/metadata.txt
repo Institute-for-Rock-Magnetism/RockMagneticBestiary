@@ -3,3 +3,5 @@ Grain Size:
 Origin: Synthetic
 Manufacturer: J. Posey-Dowty (Princeton)
 References: 
+
+Source_kT_single:<b>Instrument:</b> AGICO MFK1-FA <p><b>Date:</b> May 2011 <p><b>Measured by:</b> Bruce Moskowitz 

@@ -11,6 +11,13 @@ grain_size: 0.35 um
 axial_ratio: 0.125
 crystal_habit: acicular
 
+Note_Composition: As determined by <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>.
+
+Source_Hysteresis: <b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> November 2015 <p><b>Measured by:</b> Jacquelyn
+
+Source_AC: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> January 2001<p><b>Measured by:</b> Peat Solheid
+
+Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> January 2001 <p><b>Measured by:</b> Peat Solheid
+
 Note_Crystal_3D: Acicular [<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>].
 
-Note_Composition: As determined by <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB090iB04p03126" target="_blank" rel="noopener noreferrer">Morris et al. 1985</a>.

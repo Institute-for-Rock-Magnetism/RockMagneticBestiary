@@ -8,11 +8,21 @@ References: <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/20
 grain_size: 0.2989 um 
 axial_ratio: 1.34 
 
-Note_Backfield: B<sub>cr</sub> = 50.74 mT
+Source_AC:<b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> October 2001 <p><b>Measured by:</b> Peat Solheid
+
+Note_Backfield: B<sub>cr</sub> = 51.1 mT
+
+Source_Backfield:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> July 2008 <p><b>Measured by:</b> Mike Jackson
 
 Note_FC_ZFC_RTSIRM: The Verwey transition is visible at ~120K. <p>FC>ZFC, indicating the dominance of single domain grains <a href="http://earth-planets-space.springeropen.com/articles/10.1186/BF03352891">[Smirnov et al. 2009]</a>
 
-Note_Hysteresis: M<sub>s</sub> = 89.12 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 30.50 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 34.82 mT
+Source_FC_ZFC_RTSIRM: <b>Instrument:</b> MPMS-XL (Big Red) <p><b>Date:</b> October 2001 <p><b>Measured by:</b> Peat Solheid
+
+Note_Hysteresis: M<sub>s</sub> = 92.1 Am<sup>2</sup>/kg <p> M<sub>rs</sub> = 31.5 Am<sup>2</sup>/kg <p> B<sub>c</sub> = 34.9 mT
+
+Source_Hysteresis:<b>Instrument:</b> Princeton MicroMag 3900 VSM <p><b>Date:</b> July 2008 <p><b>Measured by:</b> Mike Jackson
+
+Note_Crystal_3D: Assuming a common octahedron morphology.
 
 Caption_W5000_TEM: TEM image by <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL117107" target="_blank" rel="noopener noreferrer">Ge et al. 2025</a>.
 

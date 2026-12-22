@@ -3,3 +3,11 @@ Grain Size:
 Origin: Synthetic
 Manufacturer: J. Posey-Dowty (Princeton)
 References: 
+
+Source_AC:<b>Instrument:</b> MPMS-5S (Old Blue) <p><b>Date:</b> May 2011 <p><b>Measured by:</b> Bruce Moskowitz
+
+Source_FC_ZFC_RTSIRM:<b>Instrument:</b> MPMS-5S (Old Blue) <p><b>Date:</b> May 2011 <p><b>Measured by:</b> Bruce Moskowitz
+
+Source_JsT:<b>Instrument:</b> MPMS-5S (Old Blue) <p><b>Date:</b> May 2011 <p><b>Measured by:</b> Bruce Moskowitz
+
+Source_kT_single:<b>Instrument:</b> AGICO MFK1-FA <p><b>Date:</b> May 2011 <p><b>Measured by:</b> Bruce Moskowitz 
